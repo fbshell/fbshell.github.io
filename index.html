@@ -70,10 +70,6 @@ h2{padding:22px 16px 10px;font-size:.9375rem;font-weight:600;color:var(--at)}
 .er .tb:active{background:rgba(255,255,255,.3)}
 .er .tb.f{background:#fff;color:#0d0d0d}
 .er .tb.f:active{background:#e4e4e4}
-.um{position:absolute;top:12px;left:12px;align-items:center;gap:6px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;font-size:.875rem;font-weight:600}
-.um .i{width:20px;height:20px}
-.um:active{background:rgba(0,0,0,.82)}
-.pl.mu[data-s=play] .um,.pl.mu[data-s=wait] .um{display:inline-flex;pointer-events:auto}
 @keyframes sh{to{transform:translateX(100%)}}
 @keyframes rt{to{transform:rotate(360deg)}}
 ol{list-style:none;padding:0;counter-reset:n}
@@ -119,7 +115,6 @@ main{max-width:720px;width:100%;margin:0;padding-top:24px}
 <symbol id="i-ex" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 14.5v2a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3h2"/></symbol>
 <symbol id="i-pl" viewBox="0 0 24 24"><path d="M8.5 6v12l10-6z" fill="currentColor"/></symbol>
 <symbol id="i-app" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M7.5 10.5 10 12.5l-2.5 2M12.5 15h4"/></symbol>
-<symbol id="i-mu" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4H4zM16.5 9.5l5 5M21.5 9.5l-5 5"/></symbol>
 </defs></svg>
 <div class="bar" aria-hidden="true">FB Shell 使用教程</div>
 <div class="sh">
@@ -156,7 +151,6 @@ main{max-width:720px;width:100%;margin:0;padding-top:24px}
 <div class="ov">
 <div class="sp" role="progressbar" aria-label="正在加载视频"></div>
 <button class="pb" id="pb" type="button" aria-label="播放视频"><svg class="i" aria-hidden="true"><use href="#i-pl"/></svg></button>
-<button class="um" id="um" type="button"><svg class="i" aria-hidden="true"><use href="#i-mu"/></svg>点按开启声音</button>
 <div class="er" role="alert">
 <svg class="i" aria-hidden="true"><use href="#i-al"/></svg>
 <b>视频无法加载</b>
@@ -188,31 +182,28 @@ main{max-width:720px;width:100%;margin:0;padding-top:24px}
 const q=s=>document.querySelector(s);
 const v=q('#v'),pl=q('#pl'),pb=q('#pb'),rt=q('#rt'),ts=q('#ts'),dl=q('#get'),cp=q('#cp'),bar=q('.bar');
 const nv=[...document.querySelectorAll('.nv a')],sc=nv.map(a=>q(a.hash));
-let tt=0,lt=0,lk=0,band=0,end=false,lock=false,vis=false,auto=false,am=false;
+let tt=0,lt=0,lk=0,band=0,end=false,lock=false,vis=false,auto=false;
 const hap=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch{}};
 const say=m=>{ts.textContent=m;ts.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove('on'),2800)};
 const st=s=>{pl.dataset.s=s};
 const is=s=>pl.dataset.s===s;
 const arm=()=>{clearTimeout(lt);lt=setTimeout(()=>{if(is('load'))st('err')},20000)};
-const um=()=>pl.classList.toggle('mu',am&&v.muted);
-const reload=()=>{v.controls=false;auto=false;am=false;um();st('load');arm();v.load()};
+const reload=()=>{v.controls=false;auto=false;st('load');arm();v.load()};
 const tryAuto=()=>{
 if(auto||!vis||!is('ready'))return;
 auto=true;
 st('wait');
 v.muted=false;
-v.play().catch(()=>{am=true;v.muted=true;um();return v.play()}).catch(()=>{am=false;v.muted=false;um();if(!is('err'))st('ready')});
+v.play().catch(()=>{v.muted=true;return v.play()}).catch(()=>{v.muted=false;if(!is('err'))st('ready')});
 };
 const meta=()=>{clearTimeout(lt);if(v.videoWidth&&v.videoHeight)pl.style.setProperty('--rn',String(v.videoWidth/v.videoHeight));if(is('load')||is('err'))st('ready');tryAuto()};
 v.controls=false;
 v.addEventListener('loadedmetadata',meta);
-v.addEventListener('play',()=>{v.controls=true;st('play');um()});
+v.addEventListener('play',()=>{v.controls=true;st('play')});
 v.addEventListener('waiting',()=>{if(is('play'))st('wait')});
 v.addEventListener('playing',()=>st('play'));
 v.addEventListener('error',()=>{clearTimeout(lt);st('err')});
-v.addEventListener('volumechange',()=>{if(!v.muted)am=false;um()});
-pb.addEventListener('click',()=>{hap(10);auto=true;am=false;v.muted=false;um();const p=v.play();if(p)p.catch(()=>{if(!is('err'))st('ready')})});
-q('#um').addEventListener('click',()=>{hap(8);v.muted=false});
+pb.addEventListener('click',()=>{hap(10);auto=true;v.muted=false;const p=v.play();if(p)p.catch(()=>{if(!is('err'))st('ready')})});
 rt.addEventListener('click',()=>{hap(10);reload()});
 addEventListener('offline',()=>say('网络已断开'));
 addEventListener('online',()=>{if(is('err'))reload()});
