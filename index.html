@@ -10,8 +10,9 @@
 <meta name="description" content="FB Shell 下载、视频教程与 PUBG Facebook 登录教程">
 <title>FB Shell 使用教程</title>
 <style>
-:root{color-scheme:light dark;--bg:#f5f5f5;--sf:#fff;--tx:#0d0d0d;--t2:#636363;--ln:rgba(0,0,0,.1);--ac:#1f6fe5;--on:#fff;--at:#1a64d4;--tn:rgba(31,111,229,.1);--gl:rgba(245,245,245,.8);--pr:rgba(0,0,0,.07);--ts:rgba(28,28,28,.94);--e:cubic-bezier(.33,0,.2,1);--f:"One UI Sans",system-ui,-apple-system,"Roboto","Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
+:root{color-scheme:light dark;--mh:min(50vh,400px);--bg:#f5f5f5;--sf:#fff;--tx:#0d0d0d;--t2:#636363;--ln:rgba(0,0,0,.1);--ac:#1f6fe5;--on:#fff;--at:#1a64d4;--tn:rgba(31,111,229,.1);--gl:rgba(245,245,245,.8);--pr:rgba(0,0,0,.07);--ts:rgba(28,28,28,.94);--e:cubic-bezier(.33,0,.2,1);--f:"One UI Sans",system-ui,-apple-system,"Roboto","Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
 @media(prefers-color-scheme:dark){:root{--bg:#000;--sf:#1e1e1e;--tx:#f5f5f5;--t2:#a6a6a6;--ln:rgba(255,255,255,.12);--ac:#6aa9ff;--on:#00152e;--at:#7db5ff;--tn:rgba(106,169,255,.16);--gl:rgba(0,0,0,.72);--pr:rgba(255,255,255,.09);--ts:rgba(62,62,64,.96)}}
+@supports(height:1dvh){:root{--mh:min(50dvh,400px)}}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(56px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:400 1rem/1.5 var(--f);color:var(--tx);min-height:100vh;min-height:100dvh;overflow-wrap:break-word}
@@ -45,14 +46,14 @@ h2{padding:22px 16px 10px;font-size:.9375rem;font-weight:600;color:var(--at)}
 .rq{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 18px;background:var(--tn);color:var(--at);font-size:.9375rem;font-weight:600}
 .rq span{flex:1}
 .rq .tb{padding:0 12px}
-.pl{position:relative;width:100%;aspect-ratio:var(--ar,16/9);max-height:min(78vh,760px);max-height:min(78dvh,760px);background:#000;color:#fff;overflow:hidden}
+.pl{position:relative;width:min(calc(100% - 32px),560px,calc(var(--mh)*var(--rn,1.7778)));aspect-ratio:var(--rn,1.7778);margin:16px auto;border-radius:20px;background:#000;color:#fff;overflow:hidden}
 .pl video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .ov{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
 .ov>*{display:none}
 .pl[data-s=load]::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);transform:translateX(-100%);animation:sh 1.5s linear infinite}
 .pl[data-s=load] .sp,.pl[data-s=wait] .sp{display:block}
 .pl[data-s=ready] .pb{display:grid;pointer-events:auto}
-.pl[data-s=err]{aspect-ratio:auto;max-height:none;background:#1b1b1d}
+.pl[data-s=err]{aspect-ratio:auto;width:calc(100% - 32px);background:#1b1b1d}
 .pl[data-s=err] video{visibility:hidden}
 .pl[data-s=err] .ov{position:relative;min-height:260px;padding:24px 16px}
 .pl[data-s=err] .er{display:flex}
@@ -202,7 +203,7 @@ st('wait');
 v.muted=false;
 v.play().catch(()=>{am=true;v.muted=true;um();return v.play()}).catch(()=>{am=false;v.muted=false;um();if(!is('err'))st('ready')});
 };
-const meta=()=>{clearTimeout(lt);if(v.videoWidth&&v.videoHeight)pl.style.setProperty('--ar',v.videoWidth+'/'+v.videoHeight);if(is('load')||is('err'))st('ready');tryAuto()};
+const meta=()=>{clearTimeout(lt);if(v.videoWidth&&v.videoHeight)pl.style.setProperty('--rn',String(v.videoWidth/v.videoHeight));if(is('load')||is('err'))st('ready');tryAuto()};
 v.controls=false;
 v.addEventListener('loadedmetadata',meta);
 v.addEventListener('play',()=>{v.controls=true;st('play');um()});
