@@ -42,7 +42,6 @@ button{background:none;border:0;padding:0;cursor:pointer}
 section{scroll-margin-top:16px}
 @media (min-width:760px){.main{grid-template-columns:minmax(320px,400px) 1fr;gap:32px;align-items:start}.l{position:sticky;top:16px}}
 .stage{position:relative;width:min(100%,calc(var(--vh)*.5625));aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:var(--sh);isolation:isolate;color:#fff}
-.stage:fullscreen{border-radius:0}
 .stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
 .stage::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none;z-index:1}
 .stage:not(.ready):not(.bad)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#111 30%,#222 50%,#111 70%) 0 0/200% 100%;animation:sh 1.3s linear infinite}
@@ -51,10 +50,7 @@ section{scroll-margin-top:16px}
 .pp{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:grid;place-items:center;z-index:3;pointer-events:none;background:rgba(30,30,34,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s var(--ease)}
 .pp .i{width:30px;height:30px;fill:#fff;stroke:none;margin-left:3px}
 .stage.paused.ready .pp{opacity:1;transform:none}
-.rail{position:absolute;right:10px;bottom:48px;z-index:4;display:flex;flex-direction:column;gap:14px}
-.rb{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:48px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.rb .ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(30,30,34,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.18)}
-.cap{position:absolute;left:14px;right:80px;bottom:36px;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none}
+.cap{position:absolute;left:14px;right:14px;bottom:36px;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none}
 .cap b{display:block;font-size:16px}
 .cap p{font-size:13px;line-height:1.45;margin-top:2px}
 .cap em{font-style:normal;font-weight:800}
@@ -116,9 +112,6 @@ li b{color:var(--tx)}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 001.5.86l11-6.8a1 1 0 000-1.72l-11-6.8A1 1 0 008 5.2z"/></symbol>
-<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z M15.5 9.2a4 4 0 010 5.6 M18.2 6.6a8 8 0 010 10.8"/></symbol>
-<symbol id="mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z M16 9.5l5 5 M21 9.5l-5 5"/></symbol>
-<symbol id="full" viewBox="0 0 24 24"><path d="M4 9V4h5 M20 9V4h-5 M4 15v5h5 M20 15v5h-5"/></symbol>
 <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
 </defs></svg>
@@ -137,10 +130,6 @@ li b{color:var(--tx)}
 <button class="tap" id="tap" aria-label="播放或暂停视频"></button>
 <div class="pp" aria-hidden="true"><svg class="i"><use href="#play"/></svg></div>
 <div class="cap"><b>@FB Shell 教程</b><p>PUBG 用 Facebook 登录，跟着做就行 <em>#PUBG</em> <em>#FBShell</em></p></div>
-<div class="rail">
-<button class="rb press" id="mute" aria-label="声音" aria-pressed="false"><span class="ic"><svg class="i"><use href="#mute"/></svg></span><span class="lb">已静音</span></button>
-<button class="rb press" id="full" aria-label="全屏播放"><span class="ic"><svg class="i"><use href="#full"/></svg></span><span>全屏</span></button>
-</div>
 <input class="prog" id="prog" type="range" min="0" max="1000" step="any" value="0" aria-label="播放进度">
 <div class="err"><span>视频加载失败，请检查网络</span><button class="btn press" id="retry">重新加载</button></div>
 </div>
@@ -192,7 +181,7 @@ $$('.js-dl').forEach(a=>a.addEventListener('click',()=>{hap(14);say('正在打�
 const v=$('#v'),st=$('#stage'),pr=$('#prog');
 let user=false,drag=false,inView=false;
 const setP=()=>{if(drag||!isFinite(v.duration)||!v.duration)return;const p=v.currentTime/v.duration*100;pr.value=p*10;pr.style.setProperty('--p',p+'%')};
-$('#tap').addEventListener('click',()=>{if(v.paused){user=false;v.play().catch(()=>{})}else{user=true;v.pause()}});
+$('#tap').addEventListener('click',()=>{v.muted=false;if(v.paused){user=false;v.play().catch(()=>{})}else{user=true;v.pause()}});
 v.addEventListener('play',()=>st.classList.remove('paused'));
 v.addEventListener('pause',()=>st.classList.add('paused'));
 v.addEventListener('timeupdate',setP);
@@ -202,12 +191,6 @@ pr.addEventListener('pointerdown',()=>{drag=true});
 ['pointerup','pointercancel'].forEach(n=>pr.addEventListener(n,()=>{drag=false}));
 pr.addEventListener('input',()=>{if(v.duration){v.currentTime=pr.value/1000*v.duration;pr.style.setProperty('--p',pr.value/10+'%')}});
 $('#retry').addEventListener('click',()=>{st.classList.remove('bad');v.load();if(inView)v.play().catch(()=>{})});
-const mb=$('#mute');
-mb.addEventListener('click',()=>{v.muted=!v.muted;mb.setAttribute('aria-pressed',String(!v.muted));mb.querySelector('use').setAttribute('href',v.muted?'#mute':'#vol');mb.querySelector('.lb').textContent=v.muted?'已静音':'声音开'});
-const lockP=()=>{try{const o=screen.orientation;if(o&&o.lock)o.lock('portrait').catch(()=>{})}catch{}};
-const unlockP=()=>{try{const o=screen.orientation;if(o&&o.unlock)o.unlock()}catch{}};
-$('#full').addEventListener('click',()=>{try{if(document.fullscreenElement){document.exitFullscreen()}else if(st.requestFullscreen){st.requestFullscreen().then(lockP).catch(()=>{})}}catch{}});
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement)lockP();else unlockP()});
 new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView){if(!user)v.play().catch(()=>{})}else v.pause()},{threshold:.6}).observe(st);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(inView&&!user)v.play().catch(()=>{})});
 
