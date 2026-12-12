@@ -3,223 +3,263 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000">
 <title>FB Shell 教程 · PUBG Facebook 登录</title>
+<script>document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'</script>
 <style>
-:root{color-scheme:dark light;--bg:#000;--tx:#fff;--tx2:rgba(255,255,255,.64);--sf:rgba(255,255,255,.08);--sf2:rgba(255,255,255,.15);--ln:rgba(255,255,255,.1);--brand:#fe2c55;--cy:#25f4ee;--gl:rgba(38,38,42,.56);--glb:rgba(255,255,255,.16);--hi:rgba(255,255,255,.2);--sh:0 10px 30px rgba(0,0,0,.5);--g1:rgba(37,244,238,.14);--g2:rgba(254,44,85,.16);--pbg:#fff;--ptx:#161823;--ease:cubic-bezier(.2,.8,.2,1);--vh:78svh}
-@media (prefers-color-scheme:light){:root{--bg:#fff;--tx:#161823;--tx2:rgba(22,24,35,.66);--sf:rgba(22,24,35,.05);--sf2:rgba(22,24,35,.1);--ln:rgba(22,24,35,.09);--brand:#d9163f;--gl:rgba(255,255,255,.64);--glb:rgba(22,24,35,.1);--hi:rgba(255,255,255,.95);--sh:0 10px 30px rgba(22,24,35,.16);--g1:rgba(37,244,238,.22);--g2:rgba(254,44,85,.12);--pbg:#161823;--ptx:#fff}}
-@media (min-width:760px){:root{--vh:66svh}}
-*{box-sizing:border-box;margin:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
-body{min-height:100vh;color:var(--tx);font:400 15px/1.5 system-ui,"Noto Sans SC",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(60% 38% at 0% 0%,var(--g1),transparent 70%),radial-gradient(60% 38% at 100% 6%,var(--g2),transparent 70%)}
-a,button{font:inherit;color:inherit;text-decoration:none;touch-action:manipulation}
-button{background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
-.press{transition:transform .14s var(--ease),background-color .25s,color .25s}
-.press:active{transform:scale(.95)}
-.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.g{background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--hi),var(--sh)}
-@supports not (backdrop-filter:blur(1px)){.g{background:#232327}@media (prefers-color-scheme:light){.g{background:#f4f4f6}}}
-@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){.g{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}}
-.tk{position:relative;isolation:isolate}
-.tk::before,.tk::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1}
-.tk::before{background:var(--cy);transform:translateX(-3px)}
-.tk::after{background:#fe2c55;transform:translateX(3px)}
-.tk>i{position:relative;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:inherit;background:var(--pbg);color:var(--ptx);font-style:normal;font-weight:800}
-.wrap{max-width:1100px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(108px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-.top{display:flex;align-items:center;gap:14px;padding:8px 4px 18px}
-.logo{width:40px;height:40px;border-radius:12px;margin-left:3px;font-size:15px}
-.top h1{font-size:20px;line-height:1.2;font-weight:800}
-.top p{font-size:13px;color:var(--tx2)}
-.top .chip{margin-left:auto}
-.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sf2);color:var(--tx2);white-space:nowrap;transition:background-color .3s,color .3s}
-.chip.ok{background:var(--brand);color:#fff}
-.main{display:grid;gap:28px}
-.r{display:grid;gap:28px;min-width:0}
-section{scroll-margin-top:16px}
-@media (min-width:760px){.main{grid-template-columns:minmax(320px,400px) 1fr;gap:32px;align-items:start}.l{position:sticky;top:16px}}
-.stage{position:relative;width:min(100%,calc(var(--vh)*.5625));aspect-ratio:9/16;margin:0 auto;border-radius:20px;overflow:hidden;background:#000;box-shadow:var(--sh);isolation:isolate;color:#fff}
-.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-.stage::after{content:"";position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(transparent,rgba(0,0,0,.62));pointer-events:none;z-index:1}
-.stage:not(.ready):not(.bad)::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(100deg,#111 30%,#222 50%,#111 70%) 0 0/200% 100%;animation:sh 1.3s linear infinite}
-@keyframes sh{to{background-position:-200% 0}}
-.tap{position:absolute;inset:0;z-index:2;width:100%}
-.pp{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:grid;place-items:center;z-index:3;pointer-events:none;background:rgba(30,30,34,.5);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);opacity:0;transform:scale(.8);transition:opacity .2s,transform .3s var(--ease)}
-.pp .i{width:30px;height:30px;fill:#fff;stroke:none;margin-left:3px}
-.stage.paused.ready .pp{opacity:1;transform:none}
-.cap{position:absolute;left:14px;right:14px;bottom:36px;z-index:3;text-shadow:0 1px 3px rgba(0,0,0,.65);pointer-events:none}
-.cap b{display:block;font-size:16px}
-.cap p{font-size:13px;line-height:1.45;margin-top:2px}
-.cap em{font-style:normal;font-weight:800}
-.prog{position:absolute;left:0;right:0;bottom:0;width:100%;height:24px;margin:0;z-index:5;-webkit-appearance:none;appearance:none;background:linear-gradient(to right,#fff var(--p,0%),rgba(255,255,255,.3) var(--p,0%)) 0 100%/100% 3px no-repeat;cursor:pointer;touch-action:pan-y;transition:background-size .15s}
-.prog:active{background-size:100% 6px}
-.prog::-webkit-slider-thumb{-webkit-appearance:none;width:0;height:0}
-.err{position:absolute;inset:0;z-index:6;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:#000;text-align:center;padding:24px;font-weight:600}
-.stage.bad .err{display:flex}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 18px;border-radius:999px;background:var(--brand);color:#fff;font-weight:700;white-space:nowrap}
-.card{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px;border-radius:16px;background:var(--sf);border:1px solid var(--ln)}
-.app{width:46px;height:46px;border-radius:14px;font-size:16px}
-.card .x{flex:1;min-width:0}
-.card b{display:block;font-size:16px}
-.card small{color:var(--tx2);font-size:13px}
-.hint{margin:8px 4px 0;font-size:12px;color:var(--tx2)}
-.sh{display:flex;align-items:center;justify-content:space-between;margin:0 4px 12px}
-h2{font-size:19px;font-weight:800}
-.steps{border-radius:20px;background:var(--sf);border:1px solid var(--ln);overflow:hidden}
-.pbar{height:3px;background:var(--sf2)}
-.pbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--brand));transition:width .35s var(--ease)}
-.step{display:flex;gap:14px;align-items:flex-start;width:100%;min-height:76px;padding:16px;text-align:left}
-.step+.step{border-top:1px solid var(--ln)}
-.n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--sf2);transition:background-color .25s,color .25s,transform .3s var(--ease)}
-.ck{display:none;width:18px;height:18px;stroke-width:3}
-.step[aria-checked=true] .n{background:var(--brand);color:#fff;transform:scale(1.08)}
-.step[aria-checked=true] .ck{display:block}
-.step[aria-checked=true] .num{display:none}
-.step[aria-checked=true] .x{opacity:.6}
-.x{transition:opacity .25s}
-.st{display:block;font-weight:700;font-size:16px;line-height:1.35}
-.sd{display:block;margin-top:2px;font-size:14px;color:var(--tx2)}
-.acc{display:grid;gap:10px}
-.it{border-radius:16px;background:var(--sf);border:1px solid var(--ln);overflow:hidden}
-.hd{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:12px 16px;text-align:left}
-.no{flex:none;width:20px;font-weight:800;color:var(--brand)}
-.tt{flex:1;font-weight:700;line-height:1.35}
-.tg{flex:none;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--brand);color:#fff}
-.tg.alt{background:var(--sf2);color:var(--tx2)}
-.cv{width:20px;height:20px;color:var(--tx2);transition:transform .3s var(--ease)}
-.open .cv{transform:rotate(180deg)}
-.bd{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s var(--ease),visibility 0s .3s}
-.open .bd{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s var(--ease)}
-.in{overflow:hidden;min-height:0}
-ol{list-style:none;padding:0 16px 16px 48px;display:grid;gap:10px;counter-reset:s}
-li{counter-increment:s;position:relative;font-size:14px;color:var(--tx2)}
-li::before{content:counter(s);position:absolute;left:-30px;top:2px;width:20px;height:20px;border-radius:50%;background:var(--sf2);color:var(--tx);font-size:11px;font-weight:800;display:grid;place-items:center}
-li b{color:var(--tx)}
-.bar{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(calc(100% - 24px),460px);height:60px;padding:6px;border-radius:30px;display:flex;align-items:center;gap:4px;z-index:20}
-.tab{flex:1;height:48px;border-radius:24px;font-weight:700;color:var(--tx2)}
-.tab[aria-current=true]{color:var(--tx);background:var(--sf2)}
-.dl{flex:none;width:88px;height:38px;margin:0 8px 0 10px;border-radius:12px;font-size:15px}
-.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,12px);max-width:calc(100% - 32px);padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .35s var(--ease);z-index:30}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-.rise{animation:up .55s var(--ease) both;animation-delay:calc(var(--d,0)*80ms)}
-@keyframes up{from{opacity:0;transform:translateY(14px)}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+:root{--bg:#fff;--s1:#f1f1f2;--s2:#e4e4e6;--tx:#000;--tx2:#66676b;--tx3:#bbbbbc;--ln:rgba(0,0,0,.08);--gl:rgba(255,255,255,.6);--glb:rgba(255,255,255,.7);--glh:#fff;--gls:rgba(0,0,0,.12);--sel:rgba(0,0,0,.07);--fc:#0a8f8a;--ao:.45;--rose:#fe2c55;--rd:#e01948;--cy:#25f4ee;--ar:.5625;color-scheme:light}
+:root[data-theme=dark]{--bg:#000;--s1:#161823;--s2:#252735;--tx:#fff;--tx2:rgba(255,255,255,.62);--tx3:rgba(255,255,255,.34);--ln:rgba(255,255,255,.1);--gl:rgba(40,42,56,.5);--glb:rgba(255,255,255,.18);--glh:rgba(255,255,255,.38);--gls:rgba(0,0,0,.5);--sel:rgba(255,255,255,.16);--fc:#25f4ee;--ao:1;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.5 system-ui,-apple-system,"Noto Sans SC","MiSans","HarmonyOS Sans SC",sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;min-height:100svh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:var(--ao);pointer-events:none;background:radial-gradient(60% 38% at 0 0,rgba(254,44,85,.24),transparent 70%),radial-gradient(60% 38% at 100% 34%,rgba(37,244,238,.17),transparent 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--fc);outline-offset:2px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cap{font-size:12px;line-height:1.5;color:var(--tx2)}
+.sn{position:absolute;top:0;left:0;width:1px;height:12px;pointer-events:none}
+.g{background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh),0 0 0 .5px var(--ln),0 8px 28px var(--gls)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.g,.hd.on{background:var(--s1)}}
+@media(prefers-contrast:more){.g,.hd.on{background:var(--s1);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.hd{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;border-bottom:1px solid transparent}
+.hd.on{background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border-color:var(--ln)}
+.ttl{font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.01em;text-shadow:-1px 0 rgba(37,244,238,.75),1px 0 rgba(254,44,85,.75)}
+.rb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
+:root[data-theme=dark] .mo,:root[data-theme=light] .su{display:none}
+main{max-width:1040px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 82px) 16px calc(env(safe-area-inset-bottom) + 112px)}
+.panel:not([hidden]){display:flex;flex-direction:column;gap:14px;animation:rise .35s cubic-bezier(.2,.8,.2,1)}
+.mid{max-width:720px;margin-inline:auto;width:100%}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{from{transform:scale(.7)}}
+.rcol{display:flex;flex-direction:column;gap:12px}
+.vw{position:relative;width:min(100%,calc(60vh*var(--ar)));width:min(100%,calc(60svh*var(--ar)));aspect-ratio:var(--ar);margin:0 auto;background:#000;border-radius:24px;overflow:hidden;box-shadow:0 0 0 1px var(--ln);color:#fff}
+.vw video{display:block;width:100%;height:100%;object-fit:contain}
+.tap{position:absolute;inset:0;z-index:1;width:100%}
+.pb{position:absolute;inset:0;z-index:2;margin:auto;width:72px;height:72px;border-radius:50%;display:grid;place-items:center;pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.3,1.4,.5,1);color:#fff}
+.pb .ic{width:30px;height:30px}
+.pl .pb,.ld .pb,.dg .pb{opacity:0;transform:scale(.8)}
+.sp{position:absolute;inset:0;z-index:2;margin:auto;width:40px;height:40px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#fff;opacity:0;pointer-events:none;animation:spin .8s linear infinite;animation-play-state:paused}
+.ld .sp{opacity:1;animation-play-state:running}
+.mt{position:absolute;top:12px;right:12px;z-index:3;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;opacity:0;pointer-events:none;transition:opacity .25s}
+.vw.cs .mt,.mt:focus-visible{opacity:1;pointer-events:auto}
+.mu .iv,.vw:not(.mu) .im{display:none}
+.tb{position:absolute;inset:0;z-index:2;display:grid;place-items:center;font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 2px 14px rgba(0,0,0,.7);opacity:0;pointer-events:none;transition:opacity .15s}
+.dg .tb{opacity:1}
+.sk{position:absolute;left:0;right:0;bottom:0;z-index:3;height:48px;padding:0 16px;display:flex;align-items:flex-end;touch-action:none;cursor:pointer;background:linear-gradient(transparent,rgba(0,0,0,.5))}
+.tk{position:relative;width:100%;height:4px;margin-bottom:14px;border-radius:5px;background:rgba(255,255,255,.3);transition:height .2s,margin .2s}
+.fl{position:absolute;inset:0;border-radius:inherit;background:#fff;transform-origin:0 50%;transform:scaleX(var(--p,0))}
+.th{position:absolute;top:50%;left:calc(var(--p,0)*100%);width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#fff;transition:width .2s,height .2s,margin .2s,background .2s}
+.sk.dg .tk{height:10px;margin-bottom:11px}
+.sk.dg .th{width:28px;height:28px;margin:-14px 0 0 -14px;background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border:1.5px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 14px rgba(0,0,0,.45)}
+.er{position:absolute;inset:0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:rgba(0,0,0,.8);color:#fff}
+.bad .er{display:flex}
+.er div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.cd{background:var(--s1);border-radius:20px;padding:14px}
+.dl{display:flex;align-items:center;gap:12px}
+.dl>div{flex:1;min-width:0}
+.dl b{display:block;font-size:16px;font-weight:700}
+.tile{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--rd);color:#fff;box-shadow:-2px 0 0 rgba(37,244,238,.6)}
+.bt{flex:none;white-space:nowrap;min-height:48px;padding:0 20px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;gap:6px;background:var(--rd);color:#fff;font-size:15px;font-weight:700;transition:transform .15s}
+.bt.s{background:var(--s2);color:var(--tx)}
+.bt.w{width:100%}
+.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.ph h2{font-size:18px;font-weight:800;letter-spacing:-.01em}
+.ph .cap{flex:none;white-space:nowrap}
+.pg{height:6px;border-radius:6px;background:var(--s2);overflow:hidden}
+.pg i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,var(--cy),var(--rose));transform-origin:0 50%;transform:scaleX(var(--v,0));transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.list{display:flex;flex-direction:column;gap:10px}
+.st{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:start;width:100%;padding:16px;border-radius:20px;background:var(--s1);transition:transform .15s}
+.n,.ix{display:grid;place-items:center;border-radius:50%;background:var(--s2);font-weight:700}
+.n{width:40px;height:40px;font-size:17px}
+.n svg,.ix svg{display:none}
+.st[aria-checked=true] .n,.ac.t .ix{background:var(--cy);color:#000}
+.st[aria-checked=true] .n{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+.st[aria-checked=true] .n b,.ac.t .ix b{display:none}
+.st[aria-checked=true] .n svg,.ac.t .ix svg{display:block}
+.tt{display:block;font-size:16px;font-weight:700;line-height:1.35}
+.ds{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--tx2);text-wrap:pretty}
+.st[aria-checked=true] .tt{color:var(--tx2);text-decoration:line-through;text-decoration-color:var(--tx3)}
+.go{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.go>p{flex:1;min-width:0}
+.ac{background:var(--s1);border-radius:20px;overflow:hidden}
+.ah{display:grid;grid-template-columns:32px 1fr 24px;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;transition:transform .15s}
+.ix{width:32px;height:32px;font-size:14px}
+.cv{color:var(--tx2);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ac.o .cv{transform:rotate(180deg)}
+.ab{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.ac.o .ab{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
+.ai{min-height:0;overflow:hidden}
+.ai>div{padding:0 14px 16px 58px}
+.why{font-size:13px;line-height:1.55;color:var(--tx2)}
+.ai ol{margin:10px 0 14px;padding-left:18px;display:flex;flex-direction:column;gap:6px}
+.ai li{padding-left:2px}
+.ai li::marker{color:var(--tx2);font-weight:700}
+.ai .bt{min-height:44px;font-size:14px}
+.dk{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;align-items:center;gap:10px;padding:0 16px calc(env(safe-area-inset-bottom) + 12px);pointer-events:none}
+.dk>*{pointer-events:auto}
+.pill{position:relative;display:flex;flex:0 1 320px;height:64px;padding:4px;border-radius:32px}
+.pill button{position:relative;z-index:1;flex:1;min-width:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:28px;color:var(--tx2);font-size:11px;font-weight:600;line-height:1;transition:color .2s,transform .15s}
+.pill button[aria-selected=true]{color:var(--tx)}
+.ind{position:absolute;left:0;top:0;border-radius:28px;background:var(--sel);box-shadow:inset 0 0 0 1px var(--glb),inset 0 1px 0 var(--glh);pointer-events:none}
+.ind.an{transition:transform .5s cubic-bezier(.3,1.35,.5,1),width .3s,height .3s}
+.dlb{width:64px;height:64px;flex:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#fff;font-size:11px;font-weight:600;line-height:1;background:rgba(254,44,85,.9);border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),-2px 0 0 rgba(37,244,238,.45),0 8px 24px rgba(254,44,85,.4);transition:transform .15s}
+.bt:active,.st:active,.ah:active,.pill button:active,.dlb:active,.rb:active{transform:scale(.95)}
+.st:active,.ah:active{transform:scale(.985)}
+@media(min-width:840px){
+main{padding-left:112px;padding-right:24px}
+.hd{padding-left:112px;padding-right:24px}
+#p0:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:28px;align-items:start}
+.rcol{position:sticky;top:96px}
+.dk{left:16px;right:auto;top:calc(50% + 28px);bottom:auto;transform:translateY(-50%);flex-direction:column;padding:0}
+.pill{flex:none;flex-direction:column;width:72px;height:auto;border-radius:36px}
+.pill button{flex:none;width:64px;height:64px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 001.5.86l11-6.8a1 1 0 000-1.72l-11-6.8A1 1 0 008 5.2z"/></symbol>
-<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-<symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<i class="sn" id="sn"></i>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-vid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.7v6.6l5.4-3.3z" fill="currentColor"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8.5 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-fix" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="m6.3 6.3 3.2 3.2m5 5 3.2 3.2m0-11.4-3.2 3.2m-5 5-3.2 3.2"/></symbol>
+<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="M16 9a4.5 4.5 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z"/><path d="m16.5 9.5 5 5m0-5-5 5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+<symbol id="i-ck" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="i-cv" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-ar" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-al" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></symbol>
 </defs></svg>
 
-<div class="wrap">
-<header class="top rise">
-<div class="logo tk"><i>FB</i></div>
-<div><h1>FB Shell 教程</h1><p>PUBG · Facebook 登录</p></div>
-<span class="chip">安卓</span>
+<header class="hd" id="hd">
+<div><h1 class="ttl">FB Shell 教程</h1><p class="cap">PUBG · Facebook 登录</p></div>
+<button class="g rb" id="th" type="button"><svg class="ic su"><use href="#i-sun"/></svg><svg class="ic mo"><use href="#i-moon"/></svg></button>
 </header>
 
-<div class="main">
-<div class="l rise" id="s-video" style="--d:1">
-<div class="stage paused" id="stage">
-<video id="v" src="https://txmov2.a.kwimgs.com/upic/2026/12/12/14/BMjAyNjEyMTIxNDA2MTRfNDIzODE4ODUyNl8yMTg5NDk1NTk2MzJfMl8z_b_B4039c9d8803437fd5fd9e943aff58f50.mp4" muted loop playsinline preload="metadata" disablepictureinpicture disableremoteplayback></video>
-<button class="tap" id="tap" aria-label="播放或暂停视频"></button>
-<div class="pp" aria-hidden="true"><svg class="i"><use href="#play"/></svg></div>
-<div class="cap"><b>@FB Shell 教程</b><p>PUBG 用 Facebook 登录，跟着做就行 <em>#PUBG</em> <em>#FBShell</em></p></div>
-<input class="prog" id="prog" type="range" min="0" max="1000" step="any" value="0" aria-label="播放进度">
-<div class="err"><span>视频加载失败，请检查网络</span><button class="btn press" id="retry">重新加载</button></div>
+<main>
+<section class="panel" id="p0" role="tabpanel" aria-labelledby="t0">
+<div class="vw" id="vw">
+<video id="v" src="https://txmov2.a.kwimgs.com/upic/2026/12/12/14/BMjAyNjEyMTIxNDA2MTRfNDIzODE4ODUyNl8yMTg5NDk1NTk2MzJfMl8z_b_B4039c9d8803437fd5fd9e943aff58f50.mp4#t=0.001" playsinline preload="metadata" loop></video>
+<button class="tap" id="tap" type="button" aria-label="播放"></button>
+<span class="pb g" aria-hidden="true"><svg class="ic"><use href="#i-play"/></svg></span>
+<span class="sp" aria-hidden="true"></span>
+<button class="mt g" id="mt" type="button" aria-label="静音"><svg class="ic iv"><use href="#i-vol"/></svg><svg class="ic im"><use href="#i-mute"/></svg></button>
+<div class="tb" id="tb" aria-hidden="true"></div>
+<div class="sk" id="sk" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="tk" id="tk"><i class="fl"></i><i class="th"></i></div></div>
+<div class="er" role="alert"><svg class="ic"><use href="#i-al"/></svg><p>视频没加载出来</p><div><button class="bt" id="rt" type="button">重试</button><a class="bt s" href="https://txmov2.a.kwimgs.com/upic/2026/12/12/14/BMjAyNjEyMTIxNDA2MTRfNDIzODE4ODUyNl8yMTg5NDk1NTk2MzJfMl8z_b_B4039c9d8803437fd5fd9e943aff58f50.mp4" target="_blank" rel="noopener">浏览器打开</a></div></div>
 </div>
-<div class="card">
-<div class="app logo tk"><i>FB</i></div>
-<div class="x"><b>FB Shell</b><small>v1.0.0 · 安卓 APK · 教程必备</small></div>
-<a class="btn press js-dl" href="https://drive.zio.ooo/f/No6Wsr/FB%20Shell_1.0.0.apk" target="_blank" rel="noopener noreferrer">下载</a>
-</div>
-<p class="hint">安装时若提示“未知来源”，请允许当前浏览器或文件管理器安装应用。</p>
-</div>
-
-<div class="r">
-<section id="s-steps" class="rise" style="--d:2">
-<div class="sh"><h2>登录步骤</h2><span class="chip" id="cnt">0/3 已完成</span></div>
-<div class="steps">
-<div class="pbar"><i id="pbar"></i></div>
-<button class="step press" role="checkbox" aria-checked="false"><span class="n"><span class="num">1</span><svg class="i ck"><use href="#check"/></svg></span><span class="x"><span class="st">卸载 Facebook 应用</span><span class="sd">在桌面长按图标卸载，或到 设置 → 应用 中卸载。</span></span></button>
-<button class="step press" role="checkbox" aria-checked="false"><span class="n"><span class="num">2</span><svg class="i ck"><use href="#check"/></svg></span><span class="x"><span class="st">把 FB Shell 设为默认浏览器</span><span class="sd">打开 FB Shell，进入设置，选择设为默认浏览器。</span></span></button>
-<button class="step press" role="checkbox" aria-checked="false"><span class="n"><span class="num">3</span><svg class="i ck"><use href="#check"/></svg></span><span class="x"><span class="st">在 PUBG 点 Facebook 登录</span><span class="sd">登录页会在 FB Shell 中打开，授权后回到游戏即可。</span></span></button>
+<div class="rcol">
+<div class="cd dl"><span class="tile"><svg class="ic"><use href="#i-dl"/></svg></span><div><b>FB Shell</b><p class="cap">v1.0.0 · Android APK · 本教程必装</p></div><a class="bt dla" href="https://drive.zio.ooo/f/No6Wsr/FB%20Shell_1.0.0.apk" target="_blank" rel="noopener">下载</a></div>
+<p class="cap">首次安装需允许“安装未知应用”。</p>
+<button class="bt s w" type="button" data-go="1">下一步：登录三步<svg class="ic" style="width:18px;height:18px"><use href="#i-ar"/></svg></button>
 </div>
 </section>
 
-<section id="s-fix" class="rise" style="--d:3">
-<div class="sh"><h2>弹出系统网页？试试这些</h2><span class="chip">7 种方法</span></div>
-<div class="acc" id="acc"></div>
+<section class="panel mid" id="p1" role="tabpanel" aria-labelledby="t1" hidden>
+<div class="ph"><h2>PUBG 登录三步</h2><span class="cap" id="cS" aria-live="polite">已完成 0/3</span></div>
+<div class="pg"><i id="gS"></i></div>
+<p class="cap">做完一步，点一下卡片打勾。</p>
+<div class="list">
+<button class="st" type="button" role="checkbox" aria-checked="false"><span class="n"><b>1</b><svg class="ic"><use href="#i-ck"/></svg></span><span><strong class="tt">卸载 Facebook 应用</strong><span class="ds">从手机里卸载 Facebook，避免登录被它接管。</span></span></button>
+<button class="st" type="button" role="checkbox" aria-checked="false"><span class="n"><b>2</b><svg class="ic"><use href="#i-ck"/></svg></span><span><strong class="tt">设为默认浏览器</strong><span class="ds">打开 FB Shell → 设置，把 FB Shell 设为默认浏览器。</span></span></button>
+<button class="st" type="button" role="checkbox" aria-checked="false"><span class="n"><b>3</b><svg class="ic"><use href="#i-ck"/></svg></span><span><strong class="tt">点击 Facebook 登录</strong><span class="ds">进入 PUBG，点“Facebook 登录”，登录页会在 FB Shell 中打开。</span></span></button>
+</div>
+<div class="cd go"><p><strong class="tt">没跳到浏览器？</strong><span class="ds">登录时弹出了系统内置网页窗口。</span></p><button class="bt s" type="button" data-go="2">去排障</button></div>
 </section>
-</div>
-</div>
-</div>
 
-<nav class="bar g rise" aria-label="页面导航" style="--d:4">
-<button class="tab press" data-k="video" aria-current="true">视频</button>
-<button class="tab press" data-k="steps" aria-current="false">步骤</button>
-<button class="tab press" data-k="fix" aria-current="false">排障</button>
-<a class="dl tk press js-dl" href="https://drive.zio.ooo/f/No6Wsr/FB%20Shell_1.0.0.apk" target="_blank" rel="noopener noreferrer" aria-label="下载 FB Shell"><i>下载</i></a>
+<section class="panel mid" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="ph"><h2>登录弹出内置网页窗口</h2><span class="cap" id="cT" aria-live="polite">已试 0/6</span></div>
+<div class="pg"><i id="gT"></i></div>
+<p class="cap">已设默认浏览器仍出现？按顺序试，每试一项回游戏再点一次登录。</p>
+<div class="list" id="acs"></div>
+<p class="cap">设置项名称因手机系统而异。排查思路参考 Facebook 官方对 Android 内嵌浏览器登录的说明。</p>
+</section>
+</main>
+
+<nav class="dk" aria-label="主导航">
+<div class="pill g" id="tl" role="tablist">
+<i class="ind" id="ind"></i>
+<button role="tab" id="t0" type="button" aria-selected="true" aria-controls="p0"><svg class="ic"><use href="#i-vid"/></svg><span>教程</span></button>
+<button role="tab" id="t1" type="button" aria-selected="false" aria-controls="p1" tabindex="-1"><svg class="ic"><use href="#i-list"/></svg><span>登录</span></button>
+<button role="tab" id="t2" type="button" aria-selected="false" aria-controls="p2" tabindex="-1"><svg class="ic"><use href="#i-fix"/></svg><span>排障</span></button>
+</div>
+<a class="dlb dla" href="https://drive.zio.ooo/f/No6Wsr/FB%20Shell_1.0.0.apk" target="_blank" rel="noopener" aria-label="下载 FB Shell"><svg class="ic"><use href="#i-dl"/></svg><span>下载</span></a>
 </nav>
-<div class="toast g" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-(()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const hap=p=>{try{!rm&&navigator.vibrate&&navigator.vibrate(p)}catch{}};
-const toast=$('#toast');let tt;
-const say=m=>{toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2400)};
-document.addEventListener('click',e=>{if(e.target.closest('.press'))hap(8)},true);
-$$('.js-dl').forEach(a=>a.addEventListener('click',()=>{hap(14);say('正在打开下载页，下载后点击安装')}));
+const hap=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const fmt=t=>{t=Math.max(0,t|0);return(t/60|0)+':'+String(t%60).padStart(2,'0')};
+const root=document.documentElement,mq=matchMedia('(prefers-color-scheme:dark)'),th=$('#th'),meta=$('meta[name=theme-color]');
+let manual=false;
+function theme(d){root.dataset.theme=d?'dark':'light';meta.content=d?'#000000':'#ffffff';th.setAttribute('aria-label',d?'切换到浅色模式':'切换到深色模式')}
+theme(mq.matches);
+mq.addEventListener('change',e=>{if(!manual)theme(e.matches)});
+th.addEventListener('click',()=>{manual=true;theme(root.dataset.theme!=='dark');hap(6)});
+new IntersectionObserver(([e])=>$('#hd').classList.toggle('on',!e.isIntersecting)).observe($('#sn'));
 
-const v=$('#v'),st=$('#stage'),pr=$('#prog');
-let user=false,drag=false,inView=false;
-const setP=()=>{if(drag||!isFinite(v.duration)||!v.duration)return;const p=v.currentTime/v.duration*100;pr.value=p*10;pr.style.setProperty('--p',p+'%')};
-$('#tap').addEventListener('click',()=>{v.muted=false;if(v.paused){user=false;v.play().catch(()=>{})}else{user=true;v.pause()}});
-v.addEventListener('play',()=>st.classList.remove('paused'));
-v.addEventListener('pause',()=>st.classList.add('paused'));
-v.addEventListener('timeupdate',setP);
-v.addEventListener('loadeddata',()=>{st.classList.add('ready');st.classList.remove('bad')});
-v.addEventListener('error',()=>{st.classList.remove('ready');st.classList.add('bad')});
-pr.addEventListener('pointerdown',()=>{drag=true});
-['pointerup','pointercancel'].forEach(n=>pr.addEventListener(n,()=>{drag=false}));
-pr.addEventListener('input',()=>{if(v.duration){v.currentTime=pr.value/1000*v.duration;pr.style.setProperty('--p',pr.value/10+'%')}});
-$('#retry').addEventListener('click',()=>{st.classList.remove('bad');v.load();if(inView)v.play().catch(()=>{})});
-new IntersectionObserver(([e])=>{inView=e.isIntersecting;if(inView){if(!user)v.play().catch(()=>{})}else v.pause()},{threshold:.6}).observe(st);
-document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause();else if(inView&&!user)v.play().catch(()=>{})});
+const v=$('#v'),vw=$('#vw'),sk=$('#sk'),tk=$('#tk'),tb=$('#tb'),tap=$('#tap');
+let dragging=false,pend=0,raf=0,raf2=0;
+const setP=p=>sk.style.setProperty('--p',p);
+let ct=0;
+function showCtl(){vw.classList.add('cs');clearTimeout(ct);ct=setTimeout(()=>vw.classList.remove('cs'),1000)}
+tap.addEventListener('click',()=>{hap(6);showCtl();v.paused?v.play().catch(()=>{}):v.pause()});
+$('#mt').addEventListener('click',()=>{v.muted=!v.muted;hap(6);showCtl()});
+$('#mt').addEventListener('pointerdown',()=>clearTimeout(ct));
+['pointerup','pointercancel'].forEach(n=>$('#mt').addEventListener(n,showCtl));
+v.addEventListener('volumechange',()=>{vw.classList.toggle('mu',v.muted);$('#mt').setAttribute('aria-label',v.muted?'取消静音':'静音')});
+function tick(){if(!dragging&&v.duration)setP(v.currentTime/v.duration);raf2=requestAnimationFrame(tick)}
+v.addEventListener('play',()=>{vw.classList.add('pl');tap.setAttribute('aria-label','暂停');if(v.readyState<3)vw.classList.add('ld');cancelAnimationFrame(raf2);tick()});
+v.addEventListener('pause',()=>{vw.classList.remove('pl','ld');tap.setAttribute('aria-label','播放');cancelAnimationFrame(raf2)});
+v.addEventListener('waiting',()=>vw.classList.add('ld'));
+['canplay','playing','loadeddata'].forEach(n=>v.addEventListener(n,()=>vw.classList.remove('ld')));
+v.addEventListener('loadedmetadata',()=>{const w=v.videoWidth,h=v.videoHeight;if(w&&h)vw.style.setProperty('--ar',Math.min(1.78,Math.max(.5,w/h)).toFixed(4))});
+v.addEventListener('timeupdate',()=>{const d=v.duration;if(!d)return;if(!dragging)setP(v.currentTime/d);sk.setAttribute('aria-valuenow',Math.round(v.currentTime/d*100));sk.setAttribute('aria-valuetext',fmt(v.currentTime)+' / '+fmt(d))});
+v.addEventListener('error',()=>{vw.classList.remove('ld','pl');vw.classList.add('bad')});
+$('#rt').addEventListener('click',()=>{vw.classList.remove('bad');v.load()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)v.pause()});
+function scrub(e){const d=v.duration;if(!d)return;const r=tk.getBoundingClientRect();pend=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));setP(pend);tb.textContent=fmt(pend*d)+' / '+fmt(d);if(!raf)raf=requestAnimationFrame(()=>{raf=0;v.currentTime=pend*v.duration})}
+sk.addEventListener('pointerdown',e=>{if(!v.duration)return;dragging=true;sk.setPointerCapture(e.pointerId);sk.classList.add('dg');vw.classList.add('dg');hap(6);scrub(e)});
+sk.addEventListener('pointermove',e=>{if(dragging)scrub(e)});
+const endDrag=()=>{if(!dragging)return;dragging=false;sk.classList.remove('dg');vw.classList.remove('dg')};
+['pointerup','pointercancel','lostpointercapture'].forEach(n=>sk.addEventListener(n,endDrag));
+sk.addEventListener('keydown',e=>{const d=v.duration;if(!d)return;const k={ArrowLeft:-5,ArrowDown:-5,ArrowRight:5,ArrowUp:5}[e.key];if(k!==undefined)v.currentTime=Math.min(d,Math.max(0,v.currentTime+k));else if(e.key==='Home')v.currentTime=0;else if(e.key==='End')v.currentTime=Math.max(0,d-.1);else return;e.preventDefault()});
 
-const rows=$$('.step'),bar=$('#pbar'),cnt=$('#cnt');
-const sync=()=>{const n=rows.filter(r=>r.getAttribute('aria-checked')==='true').length;cnt.textContent=n+'/3 已完成';cnt.classList.toggle('ok',n===3);bar.style.width=n/3*100+'%';return n};
-rows.forEach(r=>r.addEventListener('click',()=>{r.setAttribute('aria-checked',String(r.getAttribute('aria-checked')!=='true'));if(sync()===3){hap([14,50,14]);say('全部完成，去游戏里试试吧')}else hap(10)}));
+const tabs=$$('[role=tab]'),panels=$$('.panel'),ind=$('#ind');
+let cur=0,rz=0;
+function place(){const b=tabs[cur],s=ind.style;s.width=b.offsetWidth+'px';s.height=b.offsetHeight+'px';s.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'}
+function go(i,f){if(i===cur)return;cur=i;tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].hidden=k!==i});place();if(i)v.pause();scrollTo(0,0);hap(10);if(f)tabs[i].focus({preventScroll:true})}
+tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
+$('#tl').addEventListener('keydown',e=>{const n=tabs.length,k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k)go((cur+k+n)%n,1);else if(e.key==='Home')go(0,1);else if(e.key==='End')go(n-1,1);else return;e.preventDefault()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,1);if(e.target.closest('.dla'))hap(16)});
+addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(place)});
+place();
+requestAnimationFrame(()=>ind.classList.add('an'));
 
-const D=[
-['彻底清走 Facebook 家族应用','优先',['进入 <b>设置 → 应用</b>，搜索“Facebook”“Messenger”“Meta”。','装有 Facebook Lite、Messenger 或系统预装版的，一并<b>卸载</b>；无法卸载的选<b>停用</b>。','在多任务界面划掉 PUBG，重新打开再试。']],
-['让 FB Shell 接管 Facebook 链接','优先',['打开 <b>设置 → 应用 → FB Shell → 默认打开</b>（部分系统叫“打开支持的链接”）。','若有 <b>facebook.com</b> 相关网址，全部勾选并允许在此应用中打开。','没有该选项的系统可跳过此方法。']],
-['清除其他应用的链接抢占','',['在 <b>设置 → 应用</b> 中依次打开 Chrome、系统浏览器等。','进入“默认打开”，点<b>清除默认设置</b>。','回到 PUBG，重新点 Facebook 登录。']],
-['强行停止并清理缓存','',['设置 → 应用 → PUBG → <b>强行停止</b>，FB Shell 同样操作。','进入“存储”，只点<b>清除缓存</b>，不要点“清除数据”。','重启手机，先打开 FB Shell，再启动游戏。']],
-['更新系统 WebView 与浏览器','备选',['在 Google Play 搜索“Android System WebView”和 Chrome，<b>更新</b>到最新。','国产系统请在应用商店或系统更新中检查浏览器组件。','更新后重启手机。']],
-['手动复制登录链接','备选',['页面若有菜单（<b>⋮</b> 或分享），选<b>复制链接</b>或<b>用浏览器打开</b>。','粘贴到 FB Shell 地址栏，完成登录授权。','返回 PUBG，查看是否已登录。']],
-['改用其他登录方式或联系客服','兜底',['先用已绑定的 Google、Twitter 等方式登录游戏。','仍无法解决：进入游戏内<b>客服</b>提交问题，并附上手机型号与系统版本。']]
+const stEls=$$('.st');
+function sync(){const a=stEls.filter(b=>b.getAttribute('aria-checked')==='true').length,t=$$('.ac.t').length;$('#cS').textContent='已完成 '+a+'/3';$('#gS').style.setProperty('--v',a/3);$('#cT').textContent='已试 '+t+'/6';$('#gT').style.setProperty('--v',t/6)}
+stEls.forEach(b=>b.addEventListener('click',()=>{const on=b.getAttribute('aria-checked')!=='true';b.setAttribute('aria-checked',on);hap(on?[10,30,10]:6);sync()}));
+
+const T=[
+['清掉所有 Facebook 应用','约 1 分钟','只要还装着 Facebook 或 Facebook Lite，登录就会先唤起它，而不是走浏览器。',['卸载 Facebook 与 Facebook Lite。','查看“应用分身 / 双开 / 工作资料 / 多用户”，副本一并卸载。','重启手机后再试。']],
+['装一个支持 Custom Tabs 的浏览器','不必设为默认','没有 Facebook 应用时，登录页靠支持 Custom Tabs 的浏览器打开；找不到就退回内置网页窗口。',['确认已安装 Chrome、三星浏览器或 Edge 之一。','在 设置 → 应用 里确认它没被停用，并更新到最新版。','不需要把它设为默认浏览器。']],
+['更新 PUBG 到最新版','旧版才会内嵌登录页','旧版登录组件直接使用内置网页；Facebook SDK 8.2 及以上才改走外部浏览器。',['在应用商店或官方渠道把 PUBG 更新到最新版。','同时把 Chrome 更新到最新版。','更新后完全退出游戏，再重新打开。']],
+['放行 FB Shell 的后台唤起','国产系统常见','部分系统会拦截游戏跳转到其他应用，浏览器没被拉起，登录页就退回内置窗口。',['设置 → 应用 → FB Shell，打开“自启动”“关联启动”“后台弹出界面”。','电池设置里把 FB Shell 设为“无限制”。','先手动打开一次 FB Shell，再切回游戏重试。']],
+['重置 PUBG 登录状态','只清缓存，不清数据','游戏可能缓存了上一次的内置登录页状态。',['游戏里如已登录，先退出账号。','设置 → 应用 → PUBG → 存储，点“清除缓存”，不要点“清除数据”。','强行停止 PUBG 与 FB Shell，再重新打开。']],
+['先在 FB Shell 登录 Facebook','授权页一键继续','浏览器里已有登录状态时，授权页会直接显示“继续”，成功率更高。',['用 FB Shell 打开 facebook.com 并登录账号。','保持登录，切回 PUBG 点“Facebook 登录”。','授权页出现后点“继续”。']]
 ];
-const acc=$('#acc');
-acc.innerHTML=D.map((d,i)=>`<div class="it${i?'':' open'}"><button class="hd press" id="h${i}" aria-expanded="${i?'false':'true'}" aria-controls="p${i}"><span class="no">${i+1}</span><span class="tt">${d[0]}</span>${d[1]?`<span class="tg${d[1]==='优先'?'':' alt'}">${d[1]}</span>`:''}<svg class="i cv" aria-hidden="true"><use href="#chev"/></svg></button><div class="bd" id="p${i}" role="region" aria-labelledby="h${i}"><div class="in"><ol>${d[2].map(s=>`<li>${s}</li>`).join('')}</ol></div></div></div>`).join('');
-acc.addEventListener('click',e=>{const b=e.target.closest('.hd');if(!b)return;const it=b.parentElement,o=!it.classList.contains('open');$$('.it.open').forEach(x=>{x.classList.remove('open');x.querySelector('.hd').setAttribute('aria-expanded','false')});if(o){it.classList.add('open');b.setAttribute('aria-expanded','true');setTimeout(()=>{const r=b.getBoundingClientRect();if(r.top<72||r.bottom>innerHeight-90)scrollBy({top:r.top-96,behavior:rm?'auto':'smooth'})},320)}});
-
-const tabs=$$('.tab'),T={video:$('#s-video'),steps:$('#s-steps'),fix:$('#s-fix')};
-tabs.forEach(t=>t.addEventListener('click',()=>{const k=t.dataset.k;if(k==='video')scrollTo({top:0,behavior:rm?'auto':'smooth'});else T[k].scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}));
-let raf=0,cur='';
-const spy=()=>{raf=0;let k='video';const h=innerHeight*.45,moved=scrollY>20;if(moved&&T.steps.getBoundingClientRect().top<=h)k='steps';if(moved&&T.fix.getBoundingClientRect().top<=h)k='fix';if(moved&&innerHeight+scrollY>=document.documentElement.scrollHeight-6)k='fix';if(k!==cur){cur=k;tabs.forEach(t=>t.setAttribute('aria-current',String(t.dataset.k===k)))}};
-const queue=()=>{if(!raf)raf=requestAnimationFrame(spy)};
-addEventListener('scroll',queue,{passive:true});
-addEventListener('resize',queue);
-spy();
-})();
+$('#acs').innerHTML=T.map((t,i)=>'<div class="ac'+(i?'':' o')+'"><button class="ah" id="h'+i+'" type="button" aria-expanded="'+(!i)+'" aria-controls="b'+i+'"><span class="ix"><b>'+(i+1)+'</b><svg class="ic"><use href="#i-ck"/></svg></span><span><strong class="tt">'+t[0]+'</strong><span class="ds">'+t[1]+'</span></span><svg class="ic cv"><use href="#i-cv"/></svg></button><div class="ab" id="b'+i+'" role="region" aria-labelledby="h'+i+'"><div class="ai"><div><p class="why">'+t[2]+'</p><ol>'+t[3].map(s=>'<li>'+s+'</li>').join('')+'</ol><button class="bt s tr" type="button" aria-pressed="false">标记已试</button></div></div></div></div>').join('');
+$('#acs').addEventListener('click',e=>{
+const h=e.target.closest('.ah'),r=e.target.closest('.tr');
+if(h){const a=h.parentElement,open=!a.classList.contains('o');$$('.ac').forEach(x=>{x.classList.remove('o');x.firstElementChild.setAttribute('aria-expanded','false')});if(open){a.classList.add('o');h.setAttribute('aria-expanded','true')}hap(6)}
+else if(r){const on=r.closest('.ac').classList.toggle('t');r.setAttribute('aria-pressed',on);r.textContent=on?'已试过，点按撤销':'标记已试';hap(on?[10,30,10]:6);sync()}
+});
+sync();
 </script>
 </body>
 </html>
