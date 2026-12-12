@@ -3,242 +3,247 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="FB Shell 下载、视频教程与 PUBG Facebook 登录教程">
-<title>FB Shell 使用教程</title>
+<meta name="description" content="FB Shell 视频教程，以及 PUBG 使用 Facebook 登录的 3 步图文教程。">
+<link rel="preconnect" href="https://img.remit.ee">
+<title>FB Shell 教程：PUBG 使用 Facebook 登录</title>
 <style>
-:root{color-scheme:light dark;--mh:min(50vh,400px);--bg:#f5f5f5;--sf:#fff;--tx:#0d0d0d;--t2:#636363;--ln:rgba(0,0,0,.1);--ac:#1f6fe5;--on:#fff;--at:#1a64d4;--tn:rgba(31,111,229,.1);--gl:rgba(245,245,245,.8);--pr:rgba(0,0,0,.07);--ts:rgba(28,28,28,.94);--e:cubic-bezier(.33,0,.2,1);--f:"One UI Sans",system-ui,-apple-system,"Roboto","Noto Sans SC","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#000;--sf:#1e1e1e;--tx:#f5f5f5;--t2:#a6a6a6;--ln:rgba(255,255,255,.12);--ac:#6aa9ff;--on:#00152e;--at:#7db5ff;--tn:rgba(106,169,255,.16);--gl:rgba(0,0,0,.72);--pr:rgba(255,255,255,.09);--ts:rgba(62,62,64,.96)}}
-@supports(height:1dvh){:root{--mh:min(50dvh,400px)}}
+:root{--bg:#000;--sf:#15171e;--tx:#fff;--sub:rgba(255,255,255,.66);--ln:rgba(255,255,255,.13);--rd:#e01e47;--rd2:#fe2c55;--cy:#25f4ee;--fo:#25f4ee;--gl:rgba(38,40,50,.52);--hi:rgba(255,255,255,.18);--sh:0 10px 32px rgba(0,0,0,.5);--ez:cubic-bezier(.2,.8,.2,1);--top:calc(env(safe-area-inset-top,0px) + 56px);--dock:calc(env(safe-area-inset-bottom,0px) + 92px);--h:64dvh;color-scheme:dark light}
+@media(prefers-color-scheme:light){:root{--bg:#fff;--sf:#f2f2f4;--tx:#161823;--sub:rgba(22,24,35,.68);--ln:rgba(22,24,35,.12);--fo:#0a7b85;--gl:rgba(255,255,255,.62);--hi:rgba(255,255,255,.95);--sh:0 10px 32px rgba(22,24,35,.18)}}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:calc(56px + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{font:400 1rem/1.5 var(--f);color:var(--tx);min-height:100vh;min-height:100dvh;overflow-wrap:break-word}
-a,button{font:inherit;color:inherit;text-decoration:none;cursor:pointer;touch-action:manipulation}
-button{background:none;border:0}
-:focus-visible{outline:2px solid var(--at);outline-offset:3px}
-.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.bar{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;min-height:calc(56px + env(safe-area-inset-top,0px));padding:env(safe-area-inset-top,0px) max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left));background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 1px 0 var(--ln);font-size:1.125rem;font-weight:600;opacity:0;visibility:hidden;transform:translateY(-6px);pointer-events:none;transition:opacity .22s var(--e),transform .22s var(--e),visibility 0s .22s}
-.bar.on{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition-delay:0s}
-.vw{padding:calc(env(safe-area-inset-top,0px) + 56px) max(24px,env(safe-area-inset-right)) 24px max(24px,env(safe-area-inset-left));text-align:center}
-h1{font-size:clamp(1.9rem,8.6vw,2.6rem);line-height:1.18;font-weight:600;letter-spacing:-.012em;text-wrap:balance}
-.vw p{margin-top:10px;color:var(--t2);text-wrap:balance}
-.ch{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 16px 9px 12px;border-radius:999px;background:var(--tn);color:var(--at);font-size:.9375rem;font-weight:600;text-align:left}
-.ch .i{width:20px;height:20px}
-main{max-width:680px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(120px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left))}
-h2{padding:22px 16px 10px;font-size:.9375rem;font-weight:600;color:var(--at)}
-.cd{background:var(--sf);border-radius:28px;overflow:hidden}
-.ap{display:flex;align-items:center;gap:16px;padding:20px 20px 16px}
-.ic{display:grid;place-items:center;width:64px;height:64px;flex:none;border-radius:30%;background:linear-gradient(145deg,#454b56,#1b1d22);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
-.ic .i{width:34px;height:34px;stroke-width:1.5}
-.mt{min-width:0}
-.mt b{display:block;font-size:1.25rem;font-weight:600;line-height:1.25}
-.tgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tg{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border-radius:999px;background:var(--pr);color:var(--t2);font-size:.8125rem;font-weight:500}
-.bt{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;margin:4px 20px 0;padding:0 28px;border-radius:999px;background:var(--ac);color:var(--on);font-weight:600;transition:transform .12s var(--e),filter .12s var(--e)}
-.bt:active{transform:scale(.97);filter:brightness(.9)}
-.ax{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px 10px 24px;color:var(--t2);font-size:.9375rem}
-.tb{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;color:var(--at);font-size:.9375rem;font-weight:600;transition:background-color .15s var(--e)}
-.tb:active{background:var(--tn)}
-.tb .i{width:20px;height:20px}
-.rq{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 18px;background:var(--tn);color:var(--at);font-size:.9375rem;font-weight:600}
-.rq span{flex:1}
-.rq .tb{padding:0 12px}
-.pl{position:relative;width:min(calc(100% - 32px),560px,calc(var(--mh)*var(--rn,1.7778)));aspect-ratio:var(--rn,1.7778);margin:16px auto;border-radius:20px;background:#000;color:#fff;overflow:hidden}
-.pl video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#000}
-.ov{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.ov>*{display:none}
-.pl[data-s=load]::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.09) 50%,transparent 70%);transform:translateX(-100%);animation:sh 1.5s linear infinite}
-.pl[data-s=load] .sp,.pl[data-s=wait] .sp{display:block}
-.pl[data-s=ready] .pb{display:grid;pointer-events:auto}
-.pl[data-s=err]{aspect-ratio:auto;width:calc(100% - 32px);background:#1b1b1d}
-.pl[data-s=err] video{visibility:hidden}
-.pl[data-s=err] .ov{position:relative;min-height:260px;padding:24px 16px}
-.pl[data-s=err] .er{display:flex}
-.sp{width:46px;height:46px;border-radius:50%;border:3px solid rgba(255,255,255,.28);border-top-color:#fff;animation:rt .8s linear infinite}
-.pb{width:72px;height:72px;place-items:center;border-radius:50%;background:rgba(255,255,255,.92);color:#0d0d0d;box-shadow:0 4px 24px rgba(0,0,0,.35);transition:transform .15s var(--e)}
-.pb:active{transform:scale(.92)}
-.pb .i{width:32px;height:32px;margin-left:3px}
-.er{flex-direction:column;align-items:center;gap:6px;text-align:center;pointer-events:auto}
-.er>.i{width:36px;height:36px;margin-bottom:4px}
-.er b{font-size:1.0625rem;font-weight:600}
-.er p{color:rgba(255,255,255,.74);font-size:.9375rem}
-.er div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
-.er .tb{background:rgba(255,255,255,.16);color:#fff}
-.er .tb:active{background:rgba(255,255,255,.3)}
-.er .tb.f{background:#fff;color:#0d0d0d}
-.er .tb.f:active{background:#e4e4e4}
-@keyframes sh{to{transform:translateX(100%)}}
-@keyframes rt{to{transform:rotate(360deg)}}
-ol{list-style:none;padding:0;counter-reset:n}
-li{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;counter-increment:n;font-size:1.0625rem}
-li+li{background:linear-gradient(var(--ln),var(--ln)) right top/calc(100% - 68px) 1px no-repeat}
-li::before{content:counter(n);display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--tn);color:var(--at);font-size:.9375rem;font-weight:700}
-li p{flex:1;min-width:0;padding-top:3px}
-li b{color:var(--at);font-weight:600}
-#end{display:block;height:1px}
-.nv{position:fixed;inset:auto 0 0;z-index:5;display:flex;justify-content:center;gap:4px;padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left));background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 -1px 0 var(--ln)}
-.nv a{flex:1;max-width:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;border-radius:22px;color:var(--t2);font-size:.75rem;font-weight:500;transition:background-color .2s var(--e),color .2s var(--e)}
-.nv a:active{background:var(--pr)}
-.nv a.on{background:var(--tn);color:var(--at);font-weight:600}
-.ts{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:6;max-width:min(86vw,420px);padding:12px 22px;border-radius:999px;background:var(--ts);color:#fff;font-size:.9375rem;text-align:center;opacity:0;visibility:hidden;transform:translate(-50%,8px);pointer-events:none;transition:opacity .2s var(--e),transform .2s var(--e),visibility 0s .2s}
-.ts.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar,.nv{background:var(--bg)}}
-@media(min-width:840px){
-html{scroll-padding-top:8px}
-.sh{display:grid;grid-template-columns:minmax(280px,34%) minmax(0,1fr);align-items:start}
-.sd{position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;height:100vh;height:100dvh;overflow:auto;padding-bottom:16px}
-.bar{display:none}
-.vw{padding-top:24px;padding-bottom:12px}
-.nv{position:static;flex-direction:column;gap:6px;padding:8px 20px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-.nv a{flex:none;max-width:none;flex-direction:row;justify-content:flex-start;gap:14px;min-height:56px;padding:0 20px;font-size:1rem}
-main{max-width:720px;width:100%;margin:0;padding-top:24px}
-.ts{bottom:32px}
+html,body{height:100%;overscroll-behavior:none}
+body{background:var(--bg);color:var(--tx);font:400 15px/1.5 system-ui,"Noto Sans SC","PingFang SC","HarmonyOS Sans SC",sans-serif;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(70% 36% at 100% 0,rgba(254,44,85,.16),transparent),radial-gradient(70% 36% at 0 100%,rgba(37,244,238,.11),transparent)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;user-select:none}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--fo);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{width:44px;height:44px;flex:none}
+.s{width:28px;height:28px}
+.top{position:fixed;inset:0 0 auto;z-index:5;height:var(--top);padding-top:env(safe-area-inset-top,0px);display:flex;align-items:center;justify-content:center;pointer-events:none;background:linear-gradient(var(--bg) 35%,transparent)}
+.brand{display:none;position:absolute;left:max(16px,env(safe-area-inset-left));align-items:center;gap:8px;font-weight:700}
+.tabs{position:relative;display:flex;pointer-events:auto}
+.tab{width:104px;height:48px;font-size:1.0625rem;font-weight:600;color:var(--sub);transition:color .2s,transform .15s}
+.tab[aria-selected=true]{color:var(--tx)}
+.ind{position:absolute;left:38px;bottom:3px;width:28px;height:3px;border-radius:2px;background:var(--tx);box-shadow:-2px 0 var(--cy),2px 0 var(--rd2);transform:translateX(calc(var(--p,0)*104px));pointer-events:none}
+.pager{position:relative;display:flex;height:100vh;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pager::-webkit-scrollbar,.page::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding:var(--top) max(16px,env(safe-area-inset-right)) var(--dock) max(16px,env(safe-area-inset-left))}
+.in{max-width:560px;margin:0 auto;display:grid;gap:14px;align-content:start}
+.hd h2{font-size:1.5rem;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+.hd p{color:var(--sub);font-size:.875rem}
+.fine{color:var(--sub);font-size:.75rem;text-align:center}
+.stage{position:relative;width:100%;aspect-ratio:var(--r,.5625);max-height:var(--h);min-height:300px;border-radius:20px;overflow:hidden;background:#000;color:#fff;isolation:isolate;box-shadow:0 0 0 1px var(--ln)}
+.stage::after{content:"";position:absolute;inset:auto 0 0;height:48%;background:linear-gradient(transparent,rgba(0,0,0,.74));pointer-events:none;z-index:2}
+.media{position:absolute;inset:0;z-index:1}
+.media>*{width:100%;height:100%;object-fit:contain;display:block;background:#000;-webkit-user-drag:none}
+.sk{position:absolute;inset:0;z-index:1;background:#101117;overflow:hidden;transition:opacity .3s,visibility 0s .3s}
+.sk::after{content:"";position:absolute;inset:0;transform:translateX(-100%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);animation:sh 1.4s linear infinite}
+[data-s=ready] .sk{opacity:0;visibility:hidden}
+.tap{position:absolute;inset:0;z-index:2}
+.pop{position:absolute;z-index:3;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(0,0,0,.5);display:grid;place-items:center;opacity:0;transform:scale(.8);transition:opacity .2s,transform .25s var(--ez);pointer-events:none}
+.pop .i{width:34px;height:34px}
+[data-p="0"][data-w][data-s=ready][data-k=v] .pop{opacity:1;transform:none}
+.chip{position:absolute;z-index:3;top:12px;left:12px;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 8px;border-radius:16px;background:var(--rd);font-size:.8125rem;font-weight:600;box-shadow:0 2px 12px rgba(0,0,0,.45)}
+.chip .i{width:18px;height:18px}
+.rail{position:absolute;z-index:3;right:8px;bottom:30px;display:grid;gap:10px;justify-items:center}
+.rb{display:grid;justify-items:center;gap:2px;min-width:52px;font-size:.6875rem;font-weight:600;text-decoration:none;text-shadow:0 1px 4px rgba(0,0,0,.7);transition:transform .15s}
+.ic{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(40,42,52,.62);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.ic.main{background:var(--rd);box-shadow:-2px 2px 0 var(--cy)}
+.cap{position:absolute;z-index:3;left:14px;right:76px;bottom:24px;display:grid;gap:2px;pointer-events:none;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.cap b{font-size:1rem}
+.cap span{font-size:.8125rem;opacity:.92}
+.cap u{text-decoration:none;font-size:.8125rem;font-weight:600;color:var(--cy)}
+.msg{position:absolute;z-index:2;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 76px 24px 24px;text-align:center;font-size:.9375rem;background:rgba(0,0,0,.6);pointer-events:none}
+.stage:not([data-s=ready]) .msg{display:flex}
+[data-s=loading] .msg{background:none}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;height:48px;padding:0 18px;border-radius:24px;background:rgba(255,255,255,.18);font-weight:600;text-decoration:none;color:#fff;transition:transform .15s}
+.pill .i{width:20px;height:20px}
+.bar{position:absolute;z-index:4;left:0;right:0;bottom:0;height:28px;touch-action:none}
+.trk{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28);overflow:hidden;transition:height .15s}
+.sc .trk{height:8px}
+.trk i,.trk b{position:absolute;inset:0;background:#fff}
+.trk i{transform-origin:left;transform:scaleX(0);transition:transform .25s linear}
+.sc .trk i{transition:none}
+.trk b{opacity:0;transform:scaleX(0)}
+[data-s=loading] .trk b,[data-s=slow] .trk b,[data-buf] .trk b{animation:bf 1s ease-out infinite}
+[data-k=i] .bar,[data-k=i] .vo{display:none}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:20px;padding:14px}
+.req{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center}
+.req .app{grid-row:span 2}
+.req h3{font-size:1rem;line-height:1.35}
+.req p{font-size:.8125rem;color:var(--sub)}
+.req .btn{grid-column:1/-1;margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:24px;background:var(--rd);color:#fff;font-weight:700;font-size:1rem;text-decoration:none;box-shadow:-2px 2px 0 var(--cy);transition:transform .15s,filter .15s}
+.hint{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;font-size:.8125rem;color:var(--sub)}
+.lk{min-height:48px;padding:0 6px;font-weight:700;color:var(--tx);text-decoration:underline}
+.url{display:block;margin-top:-8px;font:.75rem/1.4 ui-monospace,monospace;color:var(--sub);text-align:center;word-break:break-all;user-select:all}
+.pr{display:grid;gap:8px;font-size:.8125rem;color:var(--sub)}
+.seg{display:flex;gap:4px}
+.seg i{flex:1;height:4px;border-radius:2px;background:var(--ln);overflow:hidden}
+.seg i::after{content:"";display:block;height:100%;background:var(--rd2);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ez)}
+.seg i.on::after{transform:none}
+.steps{list-style:none;padding:0;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:36px 1fr 48px;gap:12px;align-items:start;padding:14px 8px 14px 14px;background:var(--sf);border:1px solid var(--ln);border-radius:20px;transition:border-color .25s}
+.num{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--tx);color:var(--bg)}
+.step h3{font-size:1.0625rem;line-height:1.35;padding-top:5px}
+.step p{font-size:.9375rem;color:var(--sub)}
+.fin{border-color:rgba(254,44,85,.55)}
+.fin h3{text-decoration:line-through;text-decoration-color:var(--rd2);text-decoration-thickness:2px}
+.chk{width:48px;height:48px;display:grid;place-items:center;border-radius:50%;transition:transform .15s}
+.chk .i{width:30px;height:30px;padding:5px;border-radius:50%;border:2px solid var(--sub);stroke:transparent;transition:background .2s,border-color .2s}
+.chk[aria-pressed=true] .i{background:var(--rd);border-color:var(--rd);stroke:#fff;animation:pp .3s var(--ez)}
+.mini{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:6px;padding:0 14px;border-radius:22px;background:var(--rd);color:#fff;font-weight:600;font-size:.875rem;text-decoration:none;transition:transform .15s}
+.mini .i{width:18px;height:18px}
+.done{display:flex;align-items:center;gap:10px;padding:14px;border-radius:20px;font-weight:600;border:1px solid var(--ln);background:linear-gradient(135deg,rgba(254,44,85,.2),rgba(37,244,238,.14))}
+.dock{position:fixed;z-index:6;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);transform:translateX(-50%);width:min(calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)),560px);height:64px;padding:8px 8px 8px 12px;display:flex;align-items:center;gap:10px;border-radius:32px;background:var(--gl);-webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);border:1px solid var(--ln);box-shadow:var(--sh),inset 0 1px 0 var(--hi)}
+.dock .app{width:40px;height:40px}
+.dt{flex:1;min-width:0;line-height:1.25}
+.dt b{display:block;font-size:1rem}
+.dt span{display:block;font-size:.75rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){.dock,.ic{background:var(--sf)}}
+.toast{position:fixed;z-index:7;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 88px);max-width:min(92vw,420px);padding:10px 16px;border-radius:20px;background:rgba(28,29,36,.9);color:#fff;font-size:.875rem;text-align:center;opacity:0;transform:translate(-50%,10px);pointer-events:none;transition:opacity .25s,transform .25s var(--ez);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.btn:active,.mini:active,.rb:active,.tab:active,.chk:active,.pill:active{transform:scale(.95)}
+@media(hover:hover){.btn:hover,.mini:hover{filter:brightness(1.1)}}
+@media(min-width:600px){.brand{display:flex}.in{max-width:620px}}
+@media(min-width:640px) and (min-aspect-ratio:1/1),(min-width:900px){
+:root{--h:max(200px,calc(100dvh - var(--top) - var(--dock) - 190px))}
+.pager{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden}
+.tabs{display:none}
 }
-@media(min-width:840px) and (max-height:520px){h1{font-size:1.75rem}.vw p{margin-top:6px}.ch{margin-top:12px}.nv a{min-height:48px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}}
-@media(forced-colors:active){.cd,.bt,.pb,.nv a.on{border:1px solid CanvasText}}
+@keyframes sh{to{transform:translateX(100%)}}
+@keyframes bf{0%{opacity:.9;transform:scaleX(0)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes pp{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){*,::before,::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
-<noscript><style>.ov,.pl::after{display:none!important}</style></noscript>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.2-4.2M12 15l4.2-4.2M5 19.5h14"/></symbol>
-<symbol id="i-vd" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4.5"/><path d="M10.2 9.4v5.2l4.3-2.6z"/></symbol>
-<symbol id="i-lg" viewBox="0 0 24 24"><path d="M14 4.5h2.5A3.5 3.5 0 0 1 20 8v8a3.5 3.5 0 0 1-3.5 3.5H14M10 8l4 4-4 4M14 12H4.5"/></symbol>
-<symbol id="i-in" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2M12 7.8h.01"/></symbol>
-<symbol id="i-cp" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="3.2"/><path d="M15 9V7.5A3.5 3.5 0 0 0 11.5 4h-4A3.5 3.5 0 0 0 4 7.5v4A3.5 3.5 0 0 0 7.5 15H9"/></symbol>
-<symbol id="i-rf" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3M19.5 4.5V9H15"/></symbol>
-<symbol id="i-al" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4h.01"/></symbol>
-<symbol id="i-ex" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5 11 13M17.5 14.5v2a3 3 0 0 1-3 3h-7a3 3 0 0 1-3-3v-7a3 3 0 0 1 3-3h2"/></symbol>
-<symbol id="i-pl" viewBox="0 0 24 24"><path d="M8.5 6v12l10-6z" fill="currentColor"/></symbol>
-<symbol id="i-app" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3.5"/><path d="M7.5 10.5 10 12.5l-2.5 2M12.5 15h4"/></symbol>
-</defs></svg>
-<div class="bar" aria-hidden="true">FB Shell 使用教程</div>
-<div class="sh">
-<div class="sd">
-<header class="vw">
-<h1>FB Shell 使用教程</h1>
-<p>下载应用、观看视频教程、登录 PUBG</p>
-<div class="ch"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg>视频教程需要 FB Shell</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M15 9V6.5A2.5 2.5 0 0 0 12.5 4h-6A2.5 2.5 0 0 0 4 6.5v6A2.5 2.5 0 0 0 6.5 15H9"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5.6v12.8a.9.9 0 0 0 1.4.8l10-6.4a.9.9 0 0 0 0-1.5l-10-6.4A.9.9 0 0 0 8 5.6z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></symbol>
+<symbol id="retry" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4.5V9h-4.5"/></symbol>
+<symbol id="open" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5l4.5 3.8V5.7L7.5 9.5z"/><path d="m16 9.5 5 5m0-5-5 5"/></symbol>
+<symbol id="app" viewBox="0 0 48 48"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f45"/><stop offset="1" stop-color="#101118"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#ag)"/><path d="m15 17 9 7-9 7" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M27 32h8" fill="none" stroke="#25f4ee" stroke-width="3.4" stroke-linecap="round"/></symbol>
+</svg>
+<h1 class="sr">FB Shell 使用教程</h1>
+<header class="top">
+<div class="brand"><svg class="app s" viewBox="0 0 48 48" aria-hidden="true"><use href="#app"/></svg>FB Shell 教程</div>
+<div class="tabs" role="tablist" aria-label="教程类型">
+<button class="tab" role="tab" id="t0" aria-selected="true" aria-controls="p0">视频教程</button>
+<button class="tab" role="tab" id="t1" aria-selected="false" aria-controls="p1" tabindex="-1">文字教程</button>
+<i class="ind" aria-hidden="true"></i>
+</div>
 </header>
-<nav class="nv" aria-label="教程导航">
-<a href="#dl" class="on" aria-current="location"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg><span>下载</span></a>
-<a href="#vd"><svg class="i" aria-hidden="true"><use href="#i-vd"/></svg><span>视频</span></a>
-<a href="#lg"><svg class="i" aria-hidden="true"><use href="#i-lg"/></svg><span>登录</span></a>
-</nav>
+<main class="pager" id="pager">
+<section class="page" id="p0" role="tabpanel" aria-labelledby="t0"><div class="in">
+<div class="hd"><h2>FB Shell 视频教程</h2><p>跟着演示操作，一遍就会。</p></div>
+<div class="stage" id="stage" data-s="loading" data-p="0" data-k="v">
+<div class="media" id="media"></div>
+<div class="sk"></div>
+<button class="tap" id="tap" aria-label="播放或暂停演示"></button>
+<div class="pop"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg></div>
+<div class="chip"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#info"/></svg>需先安装 FB Shell</div>
+<div class="msg" role="status"><p id="mt"></p>
+<div class="acts" id="ma" hidden>
+<button class="pill" id="rt"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#retry"/></svg>重试</button>
+<a class="pill" href="https://img.remit.ee/i/PfpkjVETxnPE" target="_blank" rel="noopener noreferrer"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#open"/></svg>新窗口打开</a>
+</div></div>
+<div class="rail">
+<a class="rb" href="https://drive.zio.ooo/f/AEmgs5/FBShell-1.0.0-universal-release.apk" target="_blank" rel="noopener noreferrer" data-dl aria-label="下载 FB Shell"><span class="ic main"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg></span>下载</a>
+<button class="rb" data-cp aria-label="复制下载链接"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#copy"/></svg></span>复制</button>
+<button class="rb vo" id="mu" aria-pressed="false" aria-label="声音开关"><span class="ic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#mute"/></svg></span><span id="mul">静音</span></button>
 </div>
-<main>
-<section id="dl" aria-labelledby="h-dl">
-<h2 id="h-dl">下载应用</h2>
-<div class="cd">
-<div class="ap">
-<div class="ic" aria-hidden="true"><svg class="i"><use href="#i-app"/></svg></div>
-<div class="mt"><b>FB Shell</b><div class="tgs"><span class="tg">1.0.0</span><span class="tg">universal</span><span class="tg">APK</span></div></div>
+<div class="cap"><b>FB Shell 操作演示</b><span>没有 FB Shell 无法跟做，请先下载安装。</span><u>#FB Shell #PUBG #Facebook 登录</u></div>
+<div class="bar" id="bar"><div class="trk"><i id="fill"></i><b></b></div></div>
 </div>
-<a class="bt" id="get" href="https://drive.zio.ooo/f/AEmgs5/FBShell-1.0.0-universal-release.apk" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-dl"/></svg>下载 FB Shell</a>
-<div class="ax"><span>没有开始下载？</span><button class="tb" id="cp" type="button"><svg class="i" aria-hidden="true"><use href="#i-cp"/></svg>复制链接</button></div>
-</div>
+<noscript><p class="fine"><a href="https://img.remit.ee/i/PfpkjVETxnPE">打开演示</a></p></noscript>
+<section class="card req">
+<svg class="app" viewBox="0 0 48 48" aria-hidden="true"><use href="#app"/></svg>
+<h3>观看前，请先安装 FB Shell</h3>
+<p>视频教程基于 FB Shell 操作，v1.0.0 通用版 APK。</p>
+<a class="btn" href="https://drive.zio.ooo/f/AEmgs5/FBShell-1.0.0-universal-release.apk" target="_blank" rel="noopener noreferrer" data-dl><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg>下载 FB Shell</a>
 </section>
-<section id="vd" aria-labelledby="h-vd">
-<h2 id="h-vd">视频教程</h2>
-<div class="cd">
-<div class="rq" role="note"><svg class="i" aria-hidden="true"><use href="#i-in"/></svg><span>观看本视频需要 FB Shell</span><a class="tb" href="#dl">去下载</a></div>
-<div class="pl" id="pl" data-s="load">
-<video id="v" controls playsinline preload="metadata" src="https://img.remit.ee/i/PfpkjVETxnPE" aria-label="FB Shell 视频教程"></video>
-<div class="ov">
-<div class="sp" role="progressbar" aria-label="正在加载视频"></div>
-<button class="pb" id="pb" type="button" aria-label="播放视频"><svg class="i" aria-hidden="true"><use href="#i-pl"/></svg></button>
-<div class="er" role="alert">
-<svg class="i" aria-hidden="true"><use href="#i-al"/></svg>
-<b>视频无法加载</b>
-<p>请检查网络连接后重试</p>
-<div>
-<button class="tb f" id="rt" type="button"><svg class="i" aria-hidden="true"><use href="#i-rf"/></svg>重试</button>
-<a class="tb" href="https://img.remit.ee/i/PfpkjVETxnPE" target="_blank" rel="noopener noreferrer"><svg class="i" aria-hidden="true"><use href="#i-ex"/></svg>在浏览器中打开</a>
-</div>
-</div>
-</div>
-</div>
-<noscript><div class="ax"><a class="tb" href="https://img.remit.ee/i/PfpkjVETxnPE" target="_blank" rel="noopener noreferrer">在浏览器中打开视频</a></div></noscript>
-</div>
-</section>
-<section id="lg" aria-labelledby="h-lg">
-<h2 id="h-lg">PUBG 登录教程</h2>
-<ol class="cd">
-<li><p>卸载 Facebook 应用。</p></li>
-<li><p>在 FB Shell 的设置中，将 <b>FB Shell</b> 设为默认浏览器。</p></li>
-<li><p>在 PUBG 中，点击 Facebook 登录。</p></li>
+<div class="hint"><span>下载没反应？</span><button class="lk" data-cp>复制链接</button><span>，粘贴到浏览器打开。</span></div>
+<code class="url">https://drive.zio.ooo/f/AEmgs5/FBShell-1.0.0-universal-release.apk</code>
+<p class="fine">非官方教程，与 Facebook、PUBG 无关联。</p>
+</div></section>
+<section class="page" id="p1" role="tabpanel" aria-labelledby="t1"><div class="in">
+<div class="hd"><h2>PUBG 使用 Facebook 登录</h2><p>共 3 步，需要先安装 FB Shell。</p></div>
+<div class="pr"><span id="cnt" aria-live="polite">已完成 0/3</span><div class="seg" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<ol class="steps">
+<li class="step"><span class="num">1</span><div><h3>卸载 Facebook 应用</h3><p>先把手机上的 Facebook 应用卸载掉。</p></div><button class="chk" aria-pressed="false" aria-label="标记步骤 1 已完成"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg></button></li>
+<li class="step"><span class="num">2</span><div><h3>将 FB Shell 设为默认浏览器</h3><p>打开 FB Shell 的设置，把它设为默认浏览器。</p><a class="mini" href="https://drive.zio.ooo/f/AEmgs5/FBShell-1.0.0-universal-release.apk" target="_blank" rel="noopener noreferrer" data-dl><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg>还没安装？下载 FB Shell</a></div><button class="chk" aria-pressed="false" aria-label="标记步骤 2 已完成"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg></button></li>
+<li class="step"><span class="num">3</span><div><h3>在 PUBG 中点击 Facebook 登录</h3><p>回到 PUBG，点击“Facebook 登录”即可。</p></div><button class="chk" aria-pressed="false" aria-label="标记步骤 3 已完成"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg></button></li>
 </ol>
-</section>
-<i id="end"></i>
+<div class="done" id="dn" role="status" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#ok"/></svg>全部完成，现在去 PUBG 登录吧。</div>
+<p class="fine">非官方教程，与 Facebook、PUBG 无关联。</p>
+</div></section>
 </main>
-</div>
-<div class="ts" id="ts" role="status" aria-live="polite"></div>
+<nav class="dock" aria-label="下载 FB Shell">
+<svg class="app" viewBox="0 0 48 48" aria-hidden="true"><use href="#app"/></svg>
+<div class="dt"><b>FB Shell</b><span>v1.0.0 通用版 APK</span></div>
+<a class="btn" href="https://drive.zio.ooo/f/AEmgs5/FBShell-1.0.0-universal-release.apk" target="_blank" rel="noopener noreferrer" data-dl><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#dl"/></svg>下载</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 (()=>{
-const q=s=>document.querySelector(s);
-const v=q('#v'),pl=q('#pl'),pb=q('#pb'),rt=q('#rt'),ts=q('#ts'),dl=q('#get'),cp=q('#cp'),bar=q('.bar');
-const nv=[...document.querySelectorAll('.nv a')],sc=nv.map(a=>q(a.hash));
-let tt=0,lt=0,lk=0,band=0,end=false,lock=false,vis=false,auto=false;
-const hap=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch{}};
-const say=m=>{ts.textContent=m;ts.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>ts.classList.remove('on'),2800)};
-const st=s=>{pl.dataset.s=s};
-const is=s=>pl.dataset.s===s;
-const arm=()=>{clearTimeout(lt);lt=setTimeout(()=>{if(is('load'))st('err')},20000)};
-const reload=()=>{v.controls=false;auto=false;st('load');arm();v.load()};
-const tryAuto=()=>{
-if(auto||!vis||!is('ready'))return;
-auto=true;
-st('wait');
-v.muted=false;
-v.play().catch(()=>{v.muted=true;return v.play()}).catch(()=>{v.muted=false;if(!is('err'))st('ready')});
-};
-const meta=()=>{clearTimeout(lt);if(v.videoWidth&&v.videoHeight)pl.style.setProperty('--rn',String(v.videoWidth/v.videoHeight));if(is('load')||is('err'))st('ready');tryAuto()};
-v.controls=false;
-v.addEventListener('loadedmetadata',meta);
-v.addEventListener('play',()=>{v.controls=true;st('play')});
-v.addEventListener('waiting',()=>{if(is('play'))st('wait')});
-v.addEventListener('playing',()=>st('play'));
-v.addEventListener('error',()=>{clearTimeout(lt);st('err')});
-pb.addEventListener('click',()=>{hap(10);auto=true;v.muted=false;const p=v.play();if(p)p.catch(()=>{if(!is('err'))st('ready')})});
-rt.addEventListener('click',()=>{hap(10);reload()});
-addEventListener('offline',()=>say('网络已断开'));
-addEventListener('online',()=>{if(is('err'))reload()});
-if(v.error)st('err');else if(v.readyState>0)meta();else arm();
-new IntersectionObserver(es=>{vis=es[es.length-1].intersectionRatio>=.5;if(vis)tryAuto()},{threshold:.5,rootMargin:'-56px 0px -72px 0px'}).observe(pl);
-dl.addEventListener('click',e=>{hap(10);if(navigator.onLine===false){e.preventDefault();say('网络未连接，请连接后重试');return}say('正在打开下载链接')});
-cp.addEventListener('click',async()=>{
-hap(10);
-let ok=false;
-try{await navigator.clipboard.writeText(dl.href);ok=true}catch{
-const t=document.createElement('textarea');
-t.value=dl.href;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;opacity:0';
-document.body.append(t);t.select();
-try{ok=document.execCommand('copy')}catch{}
-t.remove();
-}
-say(ok?'链接已复制':'复制失败，请长按“下载”按钮复制链接');
-});
-new IntersectionObserver(es=>{const e=es[es.length-1];bar.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<64)},{rootMargin:'-64px 0px 0px 0px'}).observe(q('h1'));
-const mark=i=>nv.forEach((a,j)=>{a.classList.toggle('on',j===i);if(j===i)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
-const sync=()=>{if(!lock)mark(end?sc.length-1:band)};
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)band=sc.indexOf(e.target)});sync()},{rootMargin:'-35% 0px -60% 0px'});
-sc.forEach(s=>io.observe(s));
-new IntersectionObserver(es=>{end=es[es.length-1].isIntersecting&&scrollY>0;sync()}).observe(q('#end'));
-document.addEventListener('click',e=>{
-const a=e.target.closest('a[href^="#"]');
-if(!a)return;
-const t=q(a.hash);
-if(!t)return;
-e.preventDefault();
-hap(8);
-t.scrollIntoView({block:'start'});
-const i=sc.indexOf(t);
-if(i>-1){lock=true;mark(i);clearTimeout(lk);lk=setTimeout(()=>{lock=false;sync()},800)}
-});
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MEDIA="https://img.remit.ee/i/PfpkjVETxnPE",APK=$('[data-dl]').href;
+const RM=matchMedia('(prefers-reduced-motion:reduce)'),WIDE=matchMedia('(min-width:640px) and (min-aspect-ratio:1/1),(min-width:900px)');
+const st=$('#stage'),host=$('#media'),fill=$('#fill'),mt=$('#mt'),ma=$('#ma'),bar=$('#bar'),mu=$('#mu'),pg=$('#pager'),ind=$('.ind'),tabs=$$('.tab'),tst=$('#toast');
+let el=null,kind='',tmo=0,tt=0,raf=0,idx=0,inView=false,pref=null,scrub=false,triedImg=false;
+const hap=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const toast=m=>{tst.textContent=m;tst.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>tst.classList.remove('on'),2800)};
+const set=(s,t)=>{st.dataset.s=s;mt.textContent=t||'';ma.hidden=!(s==='slow'||s==='error'||s==='offline')};
+const muUI=()=>{const m=!el||el.muted!==false;mu.setAttribute('aria-pressed',String(!m));mu.querySelector('use').setAttribute('href',m?'#mute':'#vol');$('#mul').textContent=m?'静音':'有声'};
+function sync(){const v=el;if(kind!=='v'||!v||v.tagName!=='VIDEO'||st.dataset.s!=='ready')return;const want=inView&&!document.hidden&&(pref===null?!RM.matches:pref);if(want){const p=v.play();if(p&&p.catch)p.catch(()=>{st.dataset.w='1'})}else if(!v.paused)v.pause()}
+function ready(k,w,h){clearTimeout(tmo);kind=k;st.dataset.k=k;if(w&&h)st.style.setProperty('--r',Math.min(2.4,Math.max(.4,w/h)));set('ready');muUI();if(k==='v'&&RM.matches)st.dataset.w='1';sync()}
+function fail(){clearTimeout(tmo);hap([20,40,20]);const off=navigator.onLine===false;set(off?'offline':'error',off?'网络已断开，恢复后将自动重试':'演示暂时无法加载')}
+function tryImg(){triedImg=true;kind='';set('loading','正在加载演示…');host.replaceChildren();const m=new Image();m.alt='FB Shell 操作演示动画';m.decoding='async';m.draggable=false;m.onload=()=>{if(el===m)ready('i',m.naturalWidth,m.naturalHeight)};m.onerror=()=>{if(el===m)fail()};el=m;host.append(m);m.src=MEDIA}
+function tryVideo(){const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.preload='auto';v.setAttribute('aria-label','FB Shell 操作演示视频');
+v.onloadedmetadata=()=>{if(el===v&&st.dataset.s!=='ready')ready('v',v.videoWidth,v.videoHeight)};
+v.onerror=()=>{if(el!==v)return;if(triedImg)fail();else tryImg()};
+v.onplay=()=>{if(el===v)delete st.dataset.w};
+v.onplaying=()=>{if(el===v){st.dataset.p='1';delete st.dataset.buf;delete st.dataset.w}};
+v.onpause=()=>{if(el===v){st.dataset.p='0';st.dataset.w='1'}};
+v.onwaiting=()=>{if(el===v)st.dataset.buf='1'};
+v.ontimeupdate=()=>{if(el===v&&!scrub&&v.duration)fill.style.transform='scaleX('+v.currentTime/v.duration+')'};
+el=v;host.replaceChildren(v);v.src=MEDIA;v.load()}
+function mount(){clearTimeout(tmo);const old=el;el=null;if(old&&old.pause){old.pause();old.removeAttribute('src');old.load()}kind='';triedImg=false;pref=null;delete st.dataset.w;delete st.dataset.buf;st.dataset.p='0';st.dataset.k='v';fill.style.transform='scaleX(0)';host.replaceChildren();set('loading','正在加载演示…');muUI();tmo=setTimeout(()=>{if(st.dataset.s==='loading')set('slow','网络较慢，仍在加载…')},8000);tryVideo()}
+const seek=e=>{const r=bar.getBoundingClientRect(),x=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));fill.style.transform='scaleX('+x+')';if(el&&el.duration)el.currentTime=x*el.duration};
+const endSc=()=>{scrub=false;st.classList.remove('sc')};
+bar.onpointerdown=e=>{if(kind!=='v')return;scrub=true;st.classList.add('sc');bar.setPointerCapture(e.pointerId);seek(e);hap(6)};
+bar.onpointermove=e=>{if(scrub)seek(e)};
+bar.onpointerup=endSc;bar.onpointercancel=endSc;
+$('#tap').onclick=()=>{if(kind!=='v'||!el||st.dataset.s!=='ready')return;pref=el.paused;hap(10);sync()};
+mu.onclick=()=>{if(kind!=='v'||!el)return;el.muted=!el.muted;hap(8);muUI()};
+$('#rt').onclick=()=>{hap(10);mount()};
+addEventListener('online',()=>{if(st.dataset.s!=='ready')mount()});
+addEventListener('offline',()=>{if(st.dataset.s!=='ready')fail()});
+document.addEventListener('visibilitychange',sync);
+if('IntersectionObserver' in window)new IntersectionObserver(e=>{inView=e[e.length-1].isIntersecting;sync()},{threshold:.25}).observe(st);else inView=true;
+const go=i=>pg.scrollTo({left:i*pg.clientWidth,behavior:RM.matches?'auto':'smooth'});
+tabs.forEach((t,i)=>{t.onclick=()=>{hap(8);go(i)};t.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+2)%2;tabs[n].focus();go(n)}}});
+pg.addEventListener('scroll',()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const p=Math.min(1,Math.max(0,pg.scrollLeft/(pg.clientWidth||1)));ind.style.setProperty('--p',p);const n=Math.round(p);if(n!==idx){idx=n;tabs.forEach((t,j)=>{t.setAttribute('aria-selected',j===n);t.tabIndex=j===n?0:-1});hap(6)}})},{passive:true});
+addEventListener('resize',()=>{if(!WIDE.matches)pg.scrollLeft=idx*pg.clientWidth});
+async function copy(){let ok=false;try{await navigator.clipboard.writeText(APK);ok=true}catch(e){try{const a=document.createElement('textarea');a.value=APK;a.readOnly=true;a.style.cssText='position:fixed;opacity:0';document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}catch(_){}}hap(ok?12:[20,40,20]);toast(ok?'下载链接已复制':'复制失败，请长按下方链接手动复制')}
+$$('[data-cp]').forEach(b=>b.onclick=copy);
+$$('[data-dl]').forEach(a=>a.addEventListener('click',e=>{if(navigator.onLine===false){e.preventDefault();hap([20,40,20]);toast('当前无网络，联网后再试');return}hap(18);toast('已打开下载链接，若无反应请复制链接')}));
+const chk=$$('.chk'),segs=$$('.seg i'),cnt=$('#cnt'),dn=$('#dn');
+chk.forEach((b,i)=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.closest('.step').classList.toggle('fin',on);segs[i].classList.toggle('on',on);const n=chk.filter(c=>c.getAttribute('aria-pressed')==='true').length;cnt.textContent='已完成 '+n+'/3';dn.hidden=n<3;hap(n===3&&on?[15,50,25]:10)});
+mount();
 })();
 </script>
 </body>
