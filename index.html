@@ -233,12 +233,16 @@ sk.addEventListener('keydown',e=>{const d=v.duration;if(!d)return;const k={Arrow
 const tabs=$$('[role=tab]'),panels=$$('.panel'),ind=$('#ind');
 let cur=0,rz=0;
 function place(){const b=tabs[cur],s=ind.style;s.width=b.offsetWidth+'px';s.height=b.offsetHeight+'px';s.transform='translate('+b.offsetLeft+'px,'+b.offsetTop+'px)'}
-function go(i,f){if(i===cur)return;cur=i;tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].hidden=k!==i});place();if(i)v.pause();scrollTo(0,0);hap(10);if(f)tabs[i].focus({preventScroll:true})}
+const ROUTES=['video','login','fix'];
+const fromHash=()=>Math.max(0,ROUTES.indexOf(location.hash.slice(1)));
+function show(i){cur=i;tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k===i);t.tabIndex=k===i?0:-1;panels[k].hidden=k!==i});place();if(i)v.pause()}
+function go(i,f){if(i===cur)return;show(i);scrollTo(0,0);hap(10);if(f)tabs[i].focus({preventScroll:true});try{history.replaceState(null,'','#'+ROUTES[i])}catch(e){location.hash=ROUTES[i]}}
+addEventListener('hashchange',()=>{const i=fromHash();if(i!==cur){show(i);scrollTo(0,0)}});
 tabs.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
 $('#tl').addEventListener('keydown',e=>{const n=tabs.length,k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(k)go((cur+k+n)%n,1);else if(e.key==='Home')go(0,1);else if(e.key==='End')go(n-1,1);else return;e.preventDefault()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go,1);if(e.target.closest('.dla'))hap(16)});
 addEventListener('resize',()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(place)});
-place();
+show(fromHash());
 requestAnimationFrame(()=>ind.classList.add('an'));
 
 const stEls=$$('.st');
